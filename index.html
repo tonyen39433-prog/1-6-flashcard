@@ -1,0 +1,3467 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>柏林廣場 A1（Kapitel 1–6）雙面互動學習卡</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tertiary-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Gender & POS semantic tokens (WCAG AA compliant) */
+      --gender-m-bg: #e7f0fa;
+      --gender-m-fg: #1a4b8c;
+      --gender-m-border: #8eb3e0;
+
+      --gender-n-bg: #e6f3ec;
+      --gender-n-fg: #1b5e3a;
+      --gender-n-border: #8ec5a6;
+
+      --gender-f-bg: #fbeceb;
+      --gender-f-fg: #9e2a22;
+      --gender-f-border: #dfa39e;
+
+      --pos-verb-bg: #eaf1f4;
+      --pos-verb-fg: #1f4e5f;
+      --pos-verb-border: #a7c0ca;
+
+      --pos-adv-bg: #f7eed9;
+      --pos-adv-fg: #6c4606;
+      --pos-adv-border: #d9be82;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e6f3ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+      --font-german: 'Source Serif 4', 'Plus Jakarta Sans', sans-serif;
+      --font-german-sans: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --card-word-size: clamp(1.85rem, 1.4rem + 1.8vw, 2.75rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-border-control: 1px solid var(--outline-control);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: 0;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Stats & Progress Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-german);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Controls Panel: Chapter Tabs & Filters */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chapter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chapter-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--card-border-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-tab:hover {
+      background: var(--surface-container);
+    }
+    .chapter-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .chapter-tab-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .chapter-tab-name {
+      font-size: 0.8125rem;
+      opacity: 0.9;
+    }
+    .chapter-tab.active .chapter-tab-code {
+      color: var(--primary-container);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .group-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container);
+    }
+    .chip-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .chip-btn.shuffle-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .chip-btn[aria-disabled="true"],
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .gender-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .gender-m { background: var(--gender-m-bg); color: var(--gender-m-fg); border-color: var(--gender-m-border); }
+    .gender-n { background: var(--gender-n-bg); color: var(--gender-n-fg); border-color: var(--gender-n-border); }
+    .gender-f { background: var(--gender-f-bg); color: var(--gender-f-fg); border-color: var(--gender-f-border); }
+    .pos-verb { background: var(--pos-verb-bg); color: var(--pos-verb-fg); border-color: var(--pos-verb-border); }
+    .pos-adv  { background: var(--pos-adv-bg);  color: var(--pos-adv-fg);  border-color: var(--pos-adv-border); }
+
+    /* Speech status banner */
+    .speech-status {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      background: var(--tertiary-bg);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .speech-status.visible {
+      display: block;
+    }
+
+    /* Main Flashcard Stage */
+    .stage-container {
+      container-type: inline-size;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stage-counter {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .stage-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .flashcard-scene {
+      perspective: 1400px;
+      width: 100%;
+    }
+    .flashcard-inner {
+      display: grid;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-in-out);
+      cursor: pointer;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border: var(--card-border-control);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      min-height: 360px;
+    }
+    .card-face-front {
+      z-index: 2;
+      transform: rotateY(0deg);
+    }
+    .card-face-back {
+      transform: rotateY(180deg);
+      cursor: default;
+    }
+
+    .card-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chap-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .mastered-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--positive);
+      background: var(--positive-bg);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: none;
+    }
+    .mastered-pill.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Front Centerpiece */
+    .front-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-md);
+      padding-block: var(--space-lg);
+    }
+    .front-article-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .front-article {
+      font-family: var(--font-german-sans);
+      font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+      font-weight: 700;
+      padding: 0.1rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .front-word {
+      font-family: var(--font-german);
+      font-size: var(--card-word-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      word-break: break-word;
+    }
+    .front-subnote {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      font-family: var(--font-german-sans);
+    }
+
+    .audio-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border-control);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .audio-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .audio-btn.speaking {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .audio-btn-sm {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-bottom-prompt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Back Layout */
+    .back-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .back-meaning-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .back-de-title {
+      font-family: var(--font-german);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .back-zh-meaning {
+      font-size: clamp(1.15rem, 1rem + 0.4vw, 1.4rem);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .back-sections {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .grammar-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Noun Breakdown Grid */
+    .noun-forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .noun-form-cell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .noun-form-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .noun-form-val {
+      font-family: var(--font-german);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* Verb Conjugation Table */
+    .verb-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .separable-banner {
+      background: var(--tertiary-bg);
+      color: var(--tertiary);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .conj-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: var(--space-md);
+    }
+    .conj-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .conj-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-high);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+    }
+    .conj-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--card-border);
+      font-size: 0.9rem;
+    }
+    .conj-table tr:last-child td {
+      border-bottom: none;
+    }
+    .pronoun-col {
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      width: 38%;
+    }
+    .verb-form-col {
+      font-family: var(--font-german-sans);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .stem-change {
+      color: var(--secondary);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 2px;
+    }
+    .past-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .past-item {
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-xs);
+    }
+    .past-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .past-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .past-value {
+      font-family: var(--font-german-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-top: 0.15rem;
+    }
+
+    /* Example Box */
+    .example-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .example-text {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .example-de {
+      font-family: var(--font-german);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .example-zh {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .example-ctx {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--secondary);
+    }
+
+    .grammar-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Stage Navigation Row */
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .nav-btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .nav-btn-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--gender-n-border);
+    }
+    .nav-btn-positive.is-mastered {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Quick Index List Section */
+    .index-section {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .index-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+    }
+    .index-table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    .index-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+    .index-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+    }
+    .index-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: middle;
+    }
+    .index-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .index-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .index-table tbody tr.current-row {
+      background: var(--tertiary-bg);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .index-de {
+      font-family: var(--font-german-sans);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container & Mobile Responsiveness */
+    @container (max-width: 680px) {
+      .conj-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-face {
+        padding: var(--space-md);
+      }
+      .example-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .controls-panel {
+        padding: var(--space-md);
+      }
+      .chapter-tab {
+        flex: 1 1 calc(50% - var(--space-sm));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BERLINER PLATZ 1 NEU</span>
+          <span class="dossier-meta">KAPITEL 1–6 · DEUTSCH A1 · 89 CORE CARDS</span>
+        </div>
+        <div class="dossier-bar-left">
+          <span class="dossier-meta" id="voice-engine-label">DE-DE SPEECH READY</span>
+        </div>
+      </div>
+      <h1 class="title">《柏林廣場 A1》單字與例句雙面互動學習卡</h1>
+      <p class="standfirst">涵蓋第 1 至 6 章核心名詞（性別色標與單複數）、完整動詞變位（現在時／過去時／可分句框）與課文情境語音例句</p>
+    </header>
+
+    <!-- Progress & Stats Strip -->
+    <section class="summary-strip" aria-label="學習進度統計">
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>目前單元範圍</span>
+          <span id="current-scope-code">KAP. 1</span>
+        </div>
+        <div class="figure-value" id="stat-filtered-count">13 張</div>
+        <div class="figure-sub" id="stat-chapter-theme">Hallo! 打招呼與介紹</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>總學習進度（全 6 章）</span>
+          <span id="stat-mastered-pct">0%</span>
+        </div>
+        <div class="figure-value" id="stat-mastered-count">0 / 89</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>詞性色標說明</span>
+          <span>A1 記憶法則</span>
+        </div>
+        <div class="legend-bar">
+          <span class="gender-badge gender-m">der 陽性藍</span>
+          <span class="gender-badge gender-n">das 中性綠</span>
+          <span class="gender-badge gender-f">die 陰性紅</span>
+        </div>
+        <div class="figure-sub">名詞連同冠詞與複數一起記憶</div>
+      </div>
+    </section>
+
+    <!-- Controls: Chapter Tabs, POS Filter, Shuffle, Speech Speed -->
+    <section class="controls-panel" aria-label="章節與學習模式控制">
+      <div class="chapter-tabs" role="tablist" aria-label="章節選擇">
+        <button type="button" class="chapter-tab" role="tab" data-chapter="all" onclick="selectChapter('all')">
+          <span class="chapter-tab-code">ALL · 1–6</span>
+          <span class="chapter-tab-name">全部章節</span>
+        </button>
+        <button type="button" class="chapter-tab active" role="tab" data-chapter="1" onclick="selectChapter(1)">
+          <span class="chapter-tab-code">KAPITEL 1</span>
+          <span class="chapter-tab-name">Hallo! 問候介紹</span>
+        </button>
+        <button type="button" class="chapter-tab" role="tab" data-chapter="2" onclick="selectChapter(2)">
+          <span class="chapter-tab-code">KAPITEL 2</span>
+          <span class="chapter-tab-name">Wie geht's? 近況飲品</span>
+        </button>
+        <button type="button" class="chapter-tab" role="tab" data-chapter="3" onclick="selectChapter(3)">
+          <span class="chapter-tab-code">KAPITEL 3</span>
+          <span class="chapter-tab-name">Was kostet das? 購物</span>
+        </button>
+        <button type="button" class="chapter-tab" role="tab" data-chapter="4" onclick="selectChapter(4)">
+          <span class="chapter-tab-code">KAPITEL 4</span>
+          <span class="chapter-tab-name">Wie spät ist es? 作息</span>
+        </button>
+        <button type="button" class="chapter-tab" role="tab" data-chapter="5" onclick="selectChapter(5)">
+          <span class="chapter-tab-code">KAPITEL 5</span>
+          <span class="chapter-tab-name">Was darf's sein? 食物</span>
+        </button>
+        <button type="button" class="chapter-tab" role="tab" data-chapter="6" onclick="selectChapter(6)">
+          <span class="chapter-tab-code">KAPITEL 6</span>
+          <span class="chapter-tab-name">Familienleben 家庭</span>
+        </button>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-group" role="group" aria-label="詞性篩選">
+          <span class="group-label">詞性篩選：</span>
+          <button type="button" class="chip-btn active" data-pos="all" onclick="selectPos('all')">全部</button>
+          <button type="button" class="chip-btn" data-pos="noun" onclick="selectPos('noun')">名詞 Nomen</button>
+          <button type="button" class="chip-btn" data-pos="verb" onclick="selectPos('verb')">動詞 Verben</button>
+          <button type="button" class="chip-btn" data-pos="adv" onclick="selectPos('adv')">副詞 Adverbien</button>
+        </div>
+
+        <div class="filter-group">
+          <button type="button" class="chip-btn" id="btn-unmastered-only" onclick="toggleUnmasteredOnly()">
+            <span>僅看未熟記</span>
+          </button>
+          <button type="button" class="chip-btn" id="btn-shuffle" onclick="toggleShuffle()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+            <span id="shuffle-label">隨機抽考：關閉</span>
+          </button>
+          <button type="button" class="chip-btn" id="btn-rate" onclick="toggleSpeechRate()">
+            <span id="rate-label">語速：1.0×</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="speech-status" id="speech-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Main Flashcard Stage -->
+    <main class="stage-container" aria-label="雙面互動學習卡區">
+      <div class="stage-header">
+        <span class="stage-counter" id="card-counter">CARD 01 / 13</span>
+        <span class="stage-hint">提示：點擊卡片翻面（空白鍵翻面、← / → 換卡、S 聽單字、E 聽例句）</span>
+      </div>
+
+      <div id="empty-stage" class="empty-state" style="display: none;">
+        <div class="back-zh-meaning">目前篩選條件下沒有卡片</div>
+        <p class="grammar-note">可能已將該單元卡片全部標記為熟記，或目前詞性篩選沒有符合項目。</p>
+        <button type="button" class="nav-btn nav-btn-primary" onclick="resetFilters()">顯示目前章節全部卡片</button>
+      </div>
+
+      <div id="flashcard-scene" class="flashcard-scene">
+        <div id="flashcard-inner" class="flashcard-inner" tabindex="0" role="button" aria-label="雙面學習卡，按 Enter 或空白鍵翻面" onclick="flipCard()">
+          <!-- FRONT FACE -->
+          <div class="card-face card-face-front">
+            <div class="card-top-bar">
+              <div class="card-tags">
+                <span class="chap-tag" id="front-chap-tag">KAPITEL 1</span>
+                <span class="gender-badge" id="front-pos-badge">名詞 · 陽性 (der)</span>
+                <span class="mastered-pill" id="front-mastered-pill">✓ 已熟記</span>
+              </div>
+              <span class="dossier-meta">FRONT · 德文正面</span>
+            </div>
+
+            <div class="front-body">
+              <div class="front-article-line">
+                <span class="front-article" id="front-article" style="display: none;">der</span>
+                <div class="front-word" id="front-word">Name</div>
+              </div>
+              <div class="front-subnote" id="front-subnote"></div>
+              <button type="button" class="audio-btn" id="btn-speak-front" onclick="speakWordFromCard(event)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                <span>德語發音 (de-DE)</span>
+              </button>
+            </div>
+
+            <div class="card-bottom-prompt">
+              <span>點擊卡片任意處翻面查看釋義與文法</span>
+              <span>↻ 翻轉背面</span>
+            </div>
+          </div>
+
+          <!-- BACK FACE -->
+          <div class="card-face card-face-back">
+            <div class="card-top-bar">
+              <div class="card-tags">
+                <span class="chap-tag" id="back-chap-tag">KAPITEL 1</span>
+                <span class="gender-badge" id="back-pos-badge">名詞 · 陽性 (der)</span>
+                <span class="mastered-pill" id="back-mastered-pill">✓ 已熟記</span>
+              </div>
+              <button type="button" class="chip-btn" onclick="flipCard(event)" aria-label="翻回正面">
+                <span>↻ 翻回正面</span>
+              </button>
+            </div>
+
+            <div class="back-header">
+              <div class="back-meaning-block">
+                <div class="back-de-title">
+                  <span id="back-word-title">der Name</span>
+                  <button type="button" class="audio-btn audio-btn-sm" id="btn-speak-back" onclick="speakWordFromCard(event)" aria-label="朗讀德文單字">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                  </button>
+                </div>
+                <div class="back-zh-meaning" id="back-zh">名字、姓名</div>
+              </div>
+            </div>
+
+            <div class="back-sections">
+              <!-- Dynamic Grammar Section -->
+              <div class="grammar-box" id="back-grammar-box"></div>
+
+              <!-- Example Box -->
+              <div class="example-box" onclick="event.stopPropagation()">
+                <div class="example-text">
+                  <div class="example-ctx" id="back-example-ctx">SITUATIVER KONTEXT · 課文情境例句</div>
+                  <div class="example-de" id="back-example-de">Mein Name ist Sánchez.</div>
+                  <div class="example-zh" id="back-example-zh">我姓桑切斯。</div>
+                </div>
+                <button type="button" class="audio-btn" id="btn-speak-example" onclick="speakExampleFromCard(event)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                  <span>例句朗讀</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Navigation & Mastery Actions -->
+      <div class="stage-controls">
+        <div class="nav-group">
+          <button type="button" class="nav-btn" id="btn-prev" onclick="prevCard()">← 上一張</button>
+          <button type="button" class="nav-btn nav-btn-primary" id="btn-flip" onclick="flipCard()">翻轉卡片</button>
+          <button type="button" class="nav-btn" id="btn-next" onclick="nextCard()">下一張 →</button>
+        </div>
+
+        <div class="nav-group">
+          <button type="button" class="nav-btn nav-btn-positive" id="btn-toggle-mastered" onclick="toggleMastered()">
+            <span id="mastered-btn-label">標記為已熟記</span>
+          </button>
+          <button type="button" class="nav-btn" id="btn-reset-progress" onclick="handleResetProgress(this)">重置熟記進度</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Chapter Vocabulary Quick Index -->
+    <section class="index-section" aria-label="單字快速索引表">
+      <div class="index-header-row">
+        <h2 class="section-title">單元詞彙索引與快速跳轉</h2>
+        <span class="dossier-meta" id="index-count-meta">顯示 13 筆詞條</span>
+      </div>
+      <div class="index-table-wrap">
+        <table class="index-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>德文單字</th>
+              <th>詞性與性別</th>
+              <th>中文釋義</th>
+              <th>發音</th>
+              <th>狀態</th>
+            </tr>
+          </thead>
+          <tbody id="index-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <span>資料來源：《Berliner Platz 1 NEU》（Kapitel 1–6 課本、習作與解答彙編）及《Basic German Grammar Workbook》</span>
+      <span>使用瀏覽器內建 Web Speech API（de-DE）提供德語發音合成</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAPTER_META = {
+      all: { code: `ALL · 1–6`, title: `全六章總複習（核心詞彙與動詞變位）` },
+      1: { code: `KAP. 1`, title: `Hallo! 打招呼、姓名、國籍與語言` },
+      2: { code: `KAP. 2`, title: `Wie geht's? 問候近況、飲料與聯絡方式` },
+      3: { code: `KAP. 3`, title: `Was kostet das? 物品、價格與買賣對話` },
+      4: { code: `KAP. 4`, title: `Wie spät ist es? 時間、日常作息與可分動詞` },
+      5: { code: `KAP. 5`, title: `Was darf's sein? 食物採買、菜單與量詞` },
+      6: { code: `KAP. 6`, title: `Familienleben 家庭成員、慶祝與過去式` }
+    };
+
+    const CARDS = [
+      // ==================== KAPITEL 1 ====================
+      {
+        id: `k1_name`,
+        chapter: 1,
+        pos: `noun`,
+        word: `Name`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Name`,
+        plural: `die Namen (-n)`,
+        zh: `名字、姓名`,
+        note: `弱變化陽性名詞（n-Deklination）；詢問對方姓名時常用禮貌句型 Wie ist Ihr Name?`,
+        exampleDe: `Guten Tag. Mein Name ist Sánchez.`,
+        exampleZh: `日安。我姓桑切斯。`,
+        context: `Kap. 1 · Dialog 2 正式自我介紹`
+      },
+      {
+        id: `k1_vorname`,
+        chapter: 1,
+        pos: `noun`,
+        word: `Vorname`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Vorname`,
+        plural: `die Vornamen (-n)`,
+        zh: `名字（不含姓氏）`,
+        note: `複合名詞（vor + Name），與 Familienname（姓氏）相對；填寫表格時常見欄位。`,
+        exampleDe: `Der Vorname ist Magdalena, der Familienname ist Kowalska.`,
+        exampleZh: `名字是瑪格達萊娜，姓氏是科瓦爾斯卡。`,
+        context: `Kap. 1 · 9a 填寫個人資料`
+      },
+      {
+        id: `k1_familienname`,
+        chapter: 1,
+        pos: `noun`,
+        word: `Familienname`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Familienname`,
+        plural: `die Familiennamen (-n)`,
+        zh: `姓氏`,
+        note: `同義詞為 der Nachname；複合名詞性別由最後一個名詞 Name（陽性 der）決定。`,
+        exampleDe: `Mein Familienname ist Korkmaz und mein Vorname ist Mehmet.`,
+        exampleZh: `我的姓氏是科克馬茲，我的名字是穆罕默德。`,
+        context: `Kap. 1 · 1b 學員名單`
+      },
+      {
+        id: `k1_wohnort`,
+        chapter: 1,
+        pos: `noun`,
+        word: `Wohnort`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Wohnort`,
+        plural: `die Wohnorte (-e)`,
+        zh: `居住地、居住城市`,
+        note: `由動詞字幹 wohn-（居住）與名詞 der Ort（地點）組成，性別從 der Ort。`,
+        exampleDe: `Mein Wohnort ist Dresden.`,
+        exampleZh: `我的居住城市是德勒斯登。`,
+        context: `Kap. 1 · 11b 個人檔案表`
+      },
+      {
+        id: `k1_beruf`,
+        chapter: 1,
+        pos: `noun`,
+        word: `Beruf`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Beruf`,
+        plural: `die Berufe (-e)`,
+        zh: `職業`,
+        note: `在德語中說明自己的職業時，通常不加不定冠詞：Ich bin Deutschlehrer.（我是德語老師）。`,
+        exampleDe: `Was ist Ihr Beruf? – Ich bin Sekretärin in Berlin.`,
+        exampleZh: `您的職業是什麼？——我在柏林擔任秘書。`,
+        context: `Kap. 1 · 11b 職業介紹`
+      },
+      {
+        id: `k1_sprache`,
+        chapter: 1,
+        pos: `noun`,
+        word: `Sprache`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Sprache`,
+        plural: `die Sprachen (-n)`,
+        zh: `語言`,
+        note: `以 -e 結尾的名詞多為陰性（die），複數直接加 -n。語言名稱如 Deutsch, Spanisch 為專有詞。`,
+        exampleDe: `Welche Sprache sprechen Sie? – Spanisch und Französisch.`,
+        exampleZh: `您說哪種語言？——西班牙語和法語。`,
+        context: `Kap. 1 · 6a 語言能力詢問`
+      },
+      {
+        id: `k1_land`,
+        chapter: 1,
+        pos: `noun`,
+        word: `Land`,
+        article: `das`,
+        gender: `n`,
+        singular: `das Land`,
+        plural: `die Länder ("-er)`,
+        zh: `國家、鄉村`,
+        note: `單音節中性名詞常見複數變化為「變音 a→ä + 詞尾 -er」；大部分國家名不加冠詞，但 die Türkei、die Ukraine 例外。`,
+        exampleDe: `Aus welchem Land kommt Yong-Min? – Sie kommt aus Korea.`,
+        exampleZh: `永敏來自哪個國家？——她來自韓國。`,
+        context: `Kap. 1 · 1b 國籍與出身地`
+      },
+      {
+        id: `k1_heissen`,
+        chapter: 1,
+        pos: `verb`,
+        word: `heißen`,
+        zh: `名叫、叫做`,
+        separable: null,
+        praesens: {
+          ich: `heiße`,
+          du: `heißt`,
+          er: `heißt`,
+          wir: `heißen`,
+          ihr: `heißt`,
+          sie: `heißen`
+        },
+        stemNote: `字幹以 -ß 結尾，因此 du 與 er/es/sie 同樣只加 -t（heißt）。`,
+        praeteritum: `hieß (ich/er hieß)`,
+        perfekt: `hat geheißen`,
+        exampleDe: `Entschuldigung, wie heißt du? – Ich heiße Yong-Min.`,
+        exampleZh: `不好意思，你叫什麼名字？——我叫永敏。`,
+        context: `Kap. 1 · Dialog 1 認識新朋友`
+      },
+      {
+        id: `k1_kommen`,
+        chapter: 1,
+        pos: `verb`,
+        word: `kommen`,
+        zh: `來自、前來`,
+        separable: null,
+        praesens: {
+          ich: `komme`,
+          du: `kommst`,
+          er: `kommt`,
+          wir: `kommen`,
+          ihr: `kommt`,
+          sie: `kommen`
+        },
+        stemNote: `規則現在時變位；搭配介係詞 aus 表示「來自某地」，搭配 nach 表示「前往某地」。`,
+        praeteritum: `kam (ich/er kam)`,
+        perfekt: `ist gekommen（表移動，助動詞用 sein）`,
+        exampleDe: `Woher kommen Sie? – Ich komme aus Pilsen.`,
+        exampleZh: `您從哪裡來？——我來自皮爾森。`,
+        context: `Kap. 1 · Dialog 2 詢問出身地`
+      },
+      {
+        id: `k1_sprechen`,
+        chapter: 1,
+        pos: `verb`,
+        word: `sprechen`,
+        zh: `說、講（語言）`,
+        separable: null,
+        praesens: {
+          ich: `spreche`,
+          du: `sprichst`,
+          er: `spricht`,
+          wir: `sprechen`,
+          ihr: `sprecht`,
+          sie: `sprechen`
+        },
+        stemNote: `強變化動詞（e → i）：第二人稱單數 du 與第三人稱單數 er/es/sie 字幹母音變為 i！`,
+        praeteritum: `sprach (ich/er sprach)`,
+        perfekt: `hat gesprochen`,
+        exampleDe: `Mehmet kommt aus der Türkei und spricht Türkisch und Persisch.`,
+        exampleZh: `穆罕默德來自土耳其，會說土耳其語和波斯語。`,
+        context: `Kap. 1 · 6a / 8a 語言表達`
+      },
+      {
+        id: `k1_sein`,
+        chapter: 1,
+        pos: `verb`,
+        word: `sein`,
+        zh: `是（狀態、身分）`,
+        separable: null,
+        praesens: {
+          ich: `bin`,
+          du: `bist`,
+          er: `ist`,
+          wir: `sind`,
+          ihr: `seid`,
+          sie: `sind`
+        },
+        stemNote: `德語最核心的不規則動詞，所有人稱皆須熟記；後接名詞用主格（Nominativ）。`,
+        praeteritum: `war (ich/er war, du warst, wir waren)`,
+        perfekt: `ist gewesen`,
+        exampleDe: `Hallo, ich bin Olga. Ich bin aus Russland.`,
+        exampleZh: `嗨，我是歐嘉。我來自俄羅斯。`,
+        context: `Kap. 1 · Dialog 1 自我介紹`
+      },
+      {
+        id: `k1_woher`,
+        chapter: 1,
+        pos: `adv`,
+        word: `woher`,
+        zh: `從哪裡來（疑問副詞）`,
+        grammarTag: `W-Frage 疑問副詞`,
+        note: `W-Fragen 疑問詞置於句首，動詞緊接在第二順位，句尾語調下降；常用於搭配 kommen（Woher kommst du?）。`,
+        exampleDe: `Woher kommst du? – Aus der Ukraine.`,
+        exampleZh: `你從哪裡來？——來自烏克蘭。`,
+        context: `Kap. 1 · 5a 疑問句語序`
+      },
+      {
+        id: `k1_auch`,
+        chapter: 1,
+        pos: `adv`,
+        word: `auch`,
+        zh: `也、同樣`,
+        grammarTag: `焦點副詞`,
+        note: `通常緊貼在所強調的對象前方；若放在句中一般位置，多位於變位動詞之後。`,
+        exampleDe: `Sprechen Sie auch Englisch? – Ja, ein bisschen.`,
+        exampleZh: `您也說英語嗎？——是的，會一點點。`,
+        context: `Kap. 2 · 6c 課堂問答`
+      },
+
+      // ==================== KAPITEL 2 ====================
+      {
+        id: `k2_kaffee`,
+        chapter: 2,
+        pos: `noun`,
+        word: `Kaffee`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Kaffee`,
+        plural: `die Kaffees (-s)`,
+        zh: `咖啡`,
+        note: `一般點餐時常做不可數名詞使用，不加冠詞；若指「兩杯咖啡」可數為 zwei Kaffee（口語）或 zwei Tassen Kaffee。`,
+        exampleDe: `Was trinkst du, Maria? – Kaffee natürlich. Mit viel Milch und Zucker, bitte.`,
+        exampleZh: `瑪麗亞，妳喝什麼？——當然是咖啡，請加很多牛奶和糖。`,
+        context: `Kap. 2 · Dialog 2 咖啡廳點餐`
+      },
+      {
+        id: `k2_tee`,
+        chapter: 2,
+        pos: `noun`,
+        word: `Tee`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Tee`,
+        plural: `die Tees (-s)`,
+        zh: `茶`,
+        note: `與 Kaffee 一樣為陽性（der）；複數指不同種類的茶時加 -s。`,
+        exampleDe: `Trinkst du Tee mit Milch? – Nein, lieber mit Zitrone.`,
+        exampleZh: `你喝茶加牛奶嗎？——不，加檸檬比較好。`,
+        context: `Kap. 2 · 4d 飲品偏好`
+      },
+      {
+        id: `k2_milch`,
+        chapter: 2,
+        pos: `noun`,
+        word: `Milch`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Milch`,
+        plural: `(僅單數 Sg.)`,
+        zh: `牛奶`,
+        note: `液體類物質名詞，只有單數型態（Sg.）；點飲料常說 mit Milch（加奶）。`,
+        exampleDe: `Nimmst du Milch und Zucker? – Nein, danke. Ich trinke Kaffee immer schwarz.`,
+        exampleZh: `你要加牛奶和糖嗎？——不用了謝謝，我喝咖啡總是喝黑咖啡。`,
+        context: `Kap. 2 · 2 習作對話`
+      },
+      {
+        id: `k2_mineralwasser`,
+        chapter: 2,
+        pos: `noun`,
+        word: `Mineralwasser`,
+        article: `das`,
+        gender: `n`,
+        singular: `das Mineralwasser`,
+        plural: `(常用 Sg.)`,
+        zh: `礦泉水`,
+        note: `複合名詞（Mineral + das Wasser），性別依 das Wasser 為中性；德國礦泉水常分有氣泡（mit Kohlensäure）與無氣泡（still）。`,
+        exampleDe: `Ich nehme lieber Mineralwasser. Was kostet eine Flasche?`,
+        exampleZh: `我比較想喝礦泉水。一瓶多少錢？`,
+        context: `Kap. 2 · Dialog 2 & 13`
+      },
+      {
+        id: `k2_telefonnummer`,
+        chapter: 2,
+        pos: `noun`,
+        word: `Telefonnummer`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Telefonnummer`,
+        plural: `die Telefonnummern (-n)`,
+        zh: `電話號碼`,
+        note: `由 das Telefon + die Nummer 組合而成，性別隨最後一字 die Nummer 為陰性。`,
+        exampleDe: `Meine Telefonnummer ist 9862445 in Berlin. Tschüs.`,
+        exampleZh: `我在柏林的電話號碼是 9862445。掰掰。`,
+        context: `Kap. 2 · 12 留言訊息`
+      },
+      {
+        id: `k2_adresse`,
+        chapter: 2,
+        pos: `noun`,
+        word: `Adresse`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Adresse`,
+        plural: `die Adressen (-n)`,
+        zh: `地址`,
+        note: `詢問地址用 Wie ist Ihre Adresse?（注意德語詢問門牌與號碼常使用疑問詞 wie）。`,
+        exampleDe: `Wie ist Ihre Adresse? – Ich wohne in der Blumenstraße 34.`,
+        exampleZh: `您的地址是什麼？——我住在花街 34 號。`,
+        context: `Kap. 2 · 9b & Raststätte 1`
+      },
+      {
+        id: `k2_trinken`,
+        chapter: 2,
+        pos: `verb`,
+        word: `trinken`,
+        zh: `喝`,
+        separable: null,
+        praesens: {
+          ich: `trinke`,
+          du: `trinkst`,
+          er: `trinkt`,
+          wir: `trinken`,
+          ihr: `trinkt`,
+          sie: `trinken`
+        },
+        stemNote: `現在時為規則變位；過去時與過去分詞為強變化（i → a → u）。`,
+        praeteritum: `trank (ich/er trank)`,
+        perfekt: `hat getrunken`,
+        exampleDe: `Was möchtet ihr trinken? Trinkt ihr Tee oder Espresso?`,
+        exampleZh: `你們想喝什麼？你們要喝茶還是濃縮咖啡？`,
+        context: `Kap. 2 · Dialog 2 朋友聚會`
+      },
+      {
+        id: `k2_nehmen`,
+        chapter: 2,
+        pos: `verb`,
+        word: `nehmen`,
+        zh: `拿取、點（餐飲）、搭乘`,
+        separable: null,
+        praesens: {
+          ich: `nehme`,
+          du: `nimmst`,
+          er: `nimmt`,
+          wir: `nehmen`,
+          ihr: `nehmt`,
+          sie: `nehmen`
+        },
+        stemNote: `不規則強變化（e → i，且單數二、三人稱雙寫 m：nimmst / nimmt）。`,
+        praeteritum: `nahm (ich/er nahm)`,
+        perfekt: `hat genommen`,
+        exampleDe: `Ich nehme lieber ein Mineralwasser und eine Tasse Kaffee.`,
+        exampleZh: `我比較想點一瓶礦泉水和一杯咖啡。`,
+        context: `Kap. 2 · Dialog 2 點餐常用動詞`
+      },
+      {
+        id: `k2_moechten`,
+        chapter: 2,
+        pos: `verb`,
+        word: `möchten`,
+        zh: `想要、希望（禮貌表達）`,
+        separable: null,
+        praesens: {
+          ich: `möchte`,
+          du: `möchtest`,
+          er: `möchte`,
+          wir: `möchten`,
+          ihr: `möchtet`,
+          sie: `möchten`
+        },
+        stemNote: `源自情態動詞 mögen 的虛擬式，用於禮貌請求；注意 ich 與 er/es/sie 詞尾皆為 -e（不加 -t）。`,
+        praeteritum: `wollte（過去想做常用 wollen 的過去式）`,
+        perfekt: `hat gewollt / hat gemocht`,
+        exampleDe: `Möchten Sie Orangensaft? – Ja, gerne.`,
+        exampleZh: `您想喝柳橙汁嗎？——好的，很樂意。`,
+        context: `Kap. 2 · 4d 禮貌點餐`
+      },
+      {
+        id: `k2_wohnen`,
+        chapter: 2,
+        pos: `verb`,
+        word: `wohnen`,
+        zh: `居住`,
+        separable: null,
+        praesens: {
+          ich: `wohne`,
+          du: `wohnst`,
+          er: `wohnt`,
+          wir: `wohnen`,
+          ihr: `wohnt`,
+          sie: `wohnen`
+        },
+        stemNote: `完全規則的弱變化動詞，搭配介係詞 in（在某城市／某條街）。`,
+        praeteritum: `wohnte (ich/er wohnte)`,
+        perfekt: `hat gewohnt`,
+        exampleDe: `Wohnst du hier in Berlin? – Ja, in der Kaiserstraße.`,
+        exampleZh: `你住在柏林這裡嗎？——是的，住在皇帝街。`,
+        context: `Kap. 2 · 6c & Raststätte 1`
+      },
+      {
+        id: `k2_lernen`,
+        chapter: 2,
+        pos: `verb`,
+        word: `lernen`,
+        zh: `學習`,
+        separable: null,
+        praesens: {
+          ich: `lerne`,
+          du: `lernst`,
+          er: `lernt`,
+          wir: `lernen`,
+          ihr: `lernt`,
+          sie: `lernen`
+        },
+        stemNote: `規則弱變化動詞；若後面直接接語言名詞則不加冠詞（Deutsch lernen）。`,
+        praeteritum: `lernte (ich/er lernte)`,
+        perfekt: `hat gelernt`,
+        exampleDe: `Und was macht ihr in Deutschland? – Deutsch lernen!`,
+        exampleZh: `那你們在德國做什麼呢？——學德文！`,
+        context: `Kap. 2 · Dialog 1 課室交流`
+      },
+      {
+        id: `k2_lieber`,
+        chapter: 2,
+        pos: `adv`,
+        word: `lieber`,
+        zh: `更喜歡、寧願`,
+        grammarTag: `比較級副詞 (gern → lieber)`,
+        note: `副詞 gern（喜歡地）的不規則比較級，常用於禮貌婉拒並提出替代選項：Nein, lieber Tee.`,
+        exampleDe: `Trinkt ihr Tee? – Nein, ich nehme lieber Mineralwasser.`,
+        exampleZh: `你們喝茶嗎？——不，我寧願喝礦泉水。`,
+        context: `Kap. 2 · Dialog 2 選擇偏好`
+      },
+      {
+        id: `k2_hier`,
+        chapter: 2,
+        pos: `adv`,
+        word: `hier`,
+        zh: `這裡、在這裡`,
+        grammarTag: `地方副詞`,
+        note: `指示說話者所在位置；在餐廳詢問空位時非常實用的萬用句：Ist hier frei?`,
+        exampleDe: `Hallo, ist hier frei? – Ja, klar. Beata und Maria sprechen hier nur Deutsch.`,
+        exampleZh: `哈囉，這裡有人坐嗎？——當然有空位。貝塔和瑪麗亞在這裡只說德語。`,
+        context: `Kap. 2 · Dialog 1 & 6c`
+      },
+      {
+        id: `k2_immer`,
+        chapter: 2,
+        pos: `adv`,
+        word: `immer`,
+        zh: `總是、一直`,
+        grammarTag: `頻率副詞`,
+        note: `頻率副詞，通常放在變位動詞與受詞之後，或置於所修飾的形容詞／方式狀語前。`,
+        exampleDe: `Ich trinke Kaffee immer schwarz, ohne Milch und Zucker.`,
+        exampleZh: `我喝咖啡總是喝黑咖啡，不加奶也不加糖。`,
+        context: `Kap. 2 · 2 飲食習慣`
+      },
+
+      // ==================== KAPITEL 3 ====================
+      {
+        id: `k3_tisch`,
+        chapter: 3,
+        pos: `noun`,
+        word: `Tisch`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Tisch`,
+        plural: `die Tische (-e)`,
+        zh: `桌子`,
+        note: `陽性名詞代名詞用 er 替換：Der Tisch ist modern. Er kostet 139 Euro.`,
+        exampleDe: `Das ist ein Tisch. Der Tisch ist modern und kostet 139 Euro.`,
+        exampleZh: `這是一張桌子。這張桌子很現代，價格是 139 歐元。`,
+        context: `Kap. 3 · 1a / 6b 家具介紹`
+      },
+      {
+        id: `k3_stuhl`,
+        chapter: 3,
+        pos: `noun`,
+        word: `Stuhl`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Stuhl`,
+        plural: `die Stühle ("-e)`,
+        zh: `椅子`,
+        note: `單音節陽性名詞複數常變音（u → ü）加 -e。兒童餐椅複合名詞為 der Kinderstuhl。`,
+        exampleDe: `Der Kinderwagen und der Kinderstuhl kosten zusammen 120 Euro.`,
+        exampleZh: `這台嬰兒車和兒童椅總共 120 歐元。`,
+        context: `Kap. 3 · 11a 跳蚤市場廣告`
+      },
+      {
+        id: `k3_fernseher`,
+        chapter: 3,
+        pos: `noun`,
+        word: `Fernseher`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Fernseher`,
+        plural: `die Fernseher (-)`,
+        zh: `電視機`,
+        note: `以 -er 結尾的器物類名詞多為陽性（der），且複數型態與單數相同（零複數）。`,
+        exampleDe: `Das ist mein Fernseher. Der Fernseher ist alt, aber er funktioniert.`,
+        exampleZh: `這是我的電視機。這台電視舊了，但它還能正常運作。`,
+        context: `Kap. 3 · 6b 物品描述`
+      },
+      {
+        id: `k3_woerterbuch`,
+        chapter: 3,
+        pos: `noun`,
+        word: `Wörterbuch`,
+        article: `das`,
+        gender: `n`,
+        singular: `das Wörterbuch`,
+        plural: `die Wörterbücher ("-er)`,
+        zh: `字典`,
+        note: `複合名詞（das Wort 的複數 Wörter + das Buch），中性代名詞用 es 指代。`,
+        exampleDe: `Ich möchte das Wörterbuch. Was kostet es? – Nur 3 Euro.`,
+        exampleZh: `我想要這本字典。它多少錢？——只要 3 歐元。`,
+        context: `Kap. 3 · 2 跳蚤市場買賣`
+      },
+      {
+        id: `k3_handy`,
+        chapter: 3,
+        pos: `noun`,
+        word: `Handy`,
+        article: `das`,
+        gender: `n`,
+        singular: `das Handy`,
+        plural: `die Handys (-s)`,
+        zh: `手機、行動電話`,
+        note: `外來語彙常為中性（das），複數直接加 -s（注意不像英文改成 -ies，直接寫 Handys）。`,
+        exampleDe: `Das ist mein Handy. Es ist praktisch und fast neu.`,
+        exampleZh: `這是我的手機。它很實用而且幾乎是全新的。`,
+        context: `Kap. 3 · 6b / 8b 物品評價`
+      },
+      {
+        id: `k3_buegeleisen`,
+        chapter: 3,
+        pos: `noun`,
+        word: `Bügeleisen`,
+        article: `das`,
+        gender: `n`,
+        singular: `das Bügeleisen`,
+        plural: `die Bügeleisen (-)`,
+        zh: `熨斗`,
+        note: `由 bügeln（熨燙）+ das Eisen（鐵）組成；以 -en 結尾的中性名詞單複數同形。`,
+        exampleDe: `Wie teuer ist das Bügeleisen? – Es kostet 20 Euro.`,
+        exampleZh: `這個熨斗多少錢？——它賣 20 歐元。`,
+        context: `Kap. 3 · 1a / 2a 日用品`
+      },
+      {
+        id: `k3_lampe`,
+        chapter: 3,
+        pos: `noun`,
+        word: `Lampe`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Lampe`,
+        plural: `die Lampen (-n)`,
+        zh: `燈、檯燈`,
+        note: `陰性名詞（die），代名詞為 sie；搭配形容詞可說 Sie ist sehr schön.（它很漂亮）。`,
+        exampleDe: `Die Lampe ist super. Und sie ist billig!`,
+        exampleZh: `這盞檯燈超棒的，而且它很便宜！`,
+        context: `Kap. 3 · 6b / 8b 課堂練習`
+      },
+      {
+        id: `k3_waschmaschine`,
+        chapter: 3,
+        pos: `noun`,
+        word: `Waschmaschine`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Waschmaschine`,
+        plural: `die Waschmaschinen (-n)`,
+        zh: `洗衣機`,
+        note: `複合名詞（waschen + die Maschine），與 Kaffeemaschine、Spülmaschine 同屬陰性家電。`,
+        exampleDe: `Die Waschmaschine ist fast neu und kostet 120 Euro.`,
+        exampleZh: `這台洗衣機幾乎是全新的，賣 120 歐元。`,
+        context: `Kap. 3 · 11a / 12b 二手家電`
+      },
+      {
+        id: `k3_schere`,
+        chapter: 3,
+        pos: `noun`,
+        word: `Schere`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Schere`,
+        plural: `die Scheren (-n)`,
+        zh: `剪刀`,
+        note: `注意德文一把剪刀是單數陰性 die Schere（不同於英文 scissors 常用複數）。`,
+        exampleDe: `Ist das deine Schere? – Nein, das ist nicht meine Schere.`,
+        exampleZh: `這是妳的剪刀嗎？——不，那不是我的剪刀。`,
+        context: `Kap. 3 · 6b 所有格練習`
+      },
+      {
+        id: `k3_kosten`,
+        chapter: 3,
+        pos: `verb`,
+        word: `kosten`,
+        zh: `花費、價錢是`,
+        separable: null,
+        praesens: {
+          ich: `koste`,
+          du: `kostest`,
+          er: `kostet`,
+          wir: `kosten`,
+          ihr: `kostet`,
+          sie: `kosten`
+        },
+        stemNote: `字幹以 -t 結尾，du / er / ihr 人稱皆需多加過渡音 -e-（kostest / kostet）。通常只用第三人稱單數或複數。`,
+        praeteritum: `kostete (es kostete)`,
+        perfekt: `hat gekostet`,
+        exampleDe: `Der Herd kostet 140 Euro. – 140? Das ist sehr viel!`,
+        exampleZh: `這個爐具要 140 歐元。——140？那非常貴耶！`,
+        context: `Kap. 3 · Dialog 2 議價對話`
+      },
+      {
+        id: `k3_funktionieren`,
+        chapter: 3,
+        pos: `verb`,
+        word: `funktionieren`,
+        zh: `運作、功能正常`,
+        separable: null,
+        praesens: {
+          ich: `funktioniere`,
+          du: `funktionierst`,
+          er: `funktioniert`,
+          wir: `funktionieren`,
+          ihr: `funktioniert`,
+          sie: `funktionieren`
+        },
+        stemNote: `所有以 -ieren 結尾的動詞，重音都在 -ie- 上，且過去分詞不加字首 ge-！`,
+        praeteritum: `funktionierte (es funktionierte)`,
+        perfekt: `hat funktioniert（無 ge-）`,
+        exampleDe: `Funktioniert die Digitalkamera? – Ja, sie funktioniert prima!`,
+        exampleZh: `這台數位相機可以用嗎？——可以，它運作得非常好！`,
+        context: `Kap. 3 · 9 二手相機買賣`
+      },
+      {
+        id: `k3_kaufen`,
+        chapter: 3,
+        pos: `verb`,
+        word: `kaufen`,
+        zh: `購買`,
+        separable: null,
+        praesens: {
+          ich: `kaufe`,
+          du: `kaufst`,
+          er: `kauft`,
+          wir: `kaufen`,
+          ihr: `kauft`,
+          sie: `kaufen`
+        },
+        stemNote: `規則弱變化及物動詞，後接直接受詞（Akkusativ）；與可分動詞 einkaufen（去採買日常用品）區別。`,
+        praeteritum: `kaufte (ich/er kaufte)`,
+        perfekt: `hat gekauft`,
+        exampleDe: `Jonas hat auf dem Flohmarkt eine DVD gekauft.`,
+        exampleZh: `約拿斯在跳蚤市場買了一張 DVD。`,
+        context: `Kap. 3 / Kap. 8 購物情境`
+      },
+      {
+        id: `k3_verkaufen`,
+        chapter: 3,
+        pos: `verb`,
+        word: `verkaufen`,
+        zh: `販賣、出售`,
+        separable: null,
+        praesens: {
+          ich: `verkaufe`,
+          du: `verkaufst`,
+          er: `verkauft`,
+          wir: `verkaufen`,
+          ihr: `verkauft`,
+          sie: `verkaufen`
+        },
+        stemNote: `字首 ver- 為「不可分字首」（untrennbares Präfix），字首永遠緊連動詞且完成式不加 ge-！`,
+        praeteritum: `verkaufte (ich/er verkaufte)`,
+        perfekt: `hat verkauft（無 ge-）`,
+        exampleDe: `Sie verkauft ihren alten Computer auf dem Flohmarkt.`,
+        exampleZh: `她在跳蚤市場賣掉她的舊電腦。`,
+        context: `Kap. 3 / Grammar Unit 5`
+      },
+      {
+        id: `k3_fast`,
+        chapter: 3,
+        pos: `adv`,
+        word: `fast`,
+        zh: `幾乎、差不多`,
+        grammarTag: `程度副詞`,
+        note: `常置於數字或形容詞之前，表示非常接近某個狀態（fast neu 幾乎全新、fast 300 Euro 接近三百歐元）。`,
+        exampleDe: `Der Kinderwagen kostet fast 300 Euro, aber er ist fast neu.`,
+        exampleZh: `這台嬰兒車將近 300 歐元，但它幾乎是全新的。`,
+        context: `Kap. 3 · 8b 價格與新舊描述`
+      },
+      {
+        id: `k3_sehr`,
+        chapter: 3,
+        pos: `adv`,
+        word: `sehr`,
+        zh: `非常、很`,
+        grammarTag: `程度副詞`,
+        note: `修飾形容詞或部分動詞（如 sehr gut, sehr teuer, sehr schön）；注意不能直接放在名詞前修飾名詞。`,
+        exampleDe: `85 Euro? Das ist sehr billig! Nein, das ist sehr teuer!`,
+        exampleZh: `85 歐元？那非常便宜耶！不，那非常貴！`,
+        context: `Kap. 3 · 9 殺價對話`
+      },
+
+      // ==================== KAPITEL 4 ====================
+      {
+        id: `k4_morgen`,
+        chapter: 4,
+        pos: `noun`,
+        word: `Morgen`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Morgen`,
+        plural: `die Morgen (-)`,
+        zh: `早晨、早上`,
+        note: `星期與一天中的時段（除 die Nacht 為陰性外）均為陽性（der）；常見片語：jeden Morgen（每天早上）、am Morgen（在早上）。`,
+        exampleDe: `Ich stehe jeden Morgen um sechs Uhr auf.`,
+        exampleZh: `我每天早上六點起床。`,
+        context: `Kap. 4 · 4b 日常作息`
+      },
+      {
+        id: `k4_mittagspause`,
+        chapter: 4,
+        pos: `noun`,
+        word: `Mittagspause`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Mittagspause`,
+        plural: `die Mittagspausen (-n)`,
+        zh: `午休時間`,
+        note: `複合名詞（der Mittag + 連接音 s + die Pause），常搭配動詞 machen：Mittagspause machen（休午休）。`,
+        exampleDe: `Von zwölf Uhr bis ein Uhr mache ich Mittagspause.`,
+        exampleZh: `從十二點到一點我休午休。`,
+        context: `Kap. 4 · 3b 每日行程`
+      },
+      {
+        id: `k4_zeitung`,
+        chapter: 4,
+        pos: `noun`,
+        word: `Zeitung`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Zeitung`,
+        plural: `die Zeitungen (-en)`,
+        zh: `報紙`,
+        note: `所有以 -ung 結尾的名詞都是陰性（die），複數加 -en；這是德語最實用的性別辨識規則之一！`,
+        exampleDe: `Frau Schild frühstückt um acht Uhr und liest die Zeitung.`,
+        exampleZh: `席爾德太太八點吃早餐並看報紙。`,
+        context: `Kap. 4 · 4.3 習作短文`
+      },
+      {
+        id: `k4_unterricht`,
+        chapter: 4,
+        pos: `noun`,
+        word: `Unterricht`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Unterricht`,
+        plural: `(僅單數 Sg.)`,
+        zh: `課程、課堂授課`,
+        note: `指進行中的授課活動，通常只有單數型態（Sg.）；與單堂課 die Stunde 或學程 der Kurs 略有不同。`,
+        exampleDe: `Der Unterricht fängt jeden Tag um 9 Uhr an.`,
+        exampleZh: `課程每天早上九點開始。`,
+        context: `Kap. 4 · 4b 課堂時間`
+      },
+      {
+        id: `k4_supermarkt`,
+        chapter: 4,
+        pos: `noun`,
+        word: `Supermarkt`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Supermarkt`,
+        plural: `die Supermärkte ("-e)`,
+        zh: `超級市場`,
+        note: `複合名詞，複數由最後的 der Markt 變音為 die Supermärkte；詢問營業時間常用可分動詞 aufmachen。`,
+        exampleDe: `Wann macht der Supermarkt auf? – Um acht Uhr.`,
+        exampleZh: `超市什麼時候開門？——八點鐘。`,
+        context: `Kap. 4 · 4b 營業時間`
+      },
+      {
+        id: `k4_aufstehen`,
+        chapter: 4,
+        pos: `verb`,
+        word: `aufstehen`,
+        zh: `起床`,
+        separable: {
+          prefix: `auf-`,
+          root: `stehen`,
+          bracketPresent: `Ich stehe um sechs Uhr auf.`,
+          bracketPerfect: `Ich bin um halb acht aufgestanden.`
+        },
+        praesens: {
+          ich: `stehe auf`,
+          du: `stehst auf`,
+          er: `steht auf`,
+          wir: `stehen auf`,
+          ihr: `steht auf`,
+          sie: `stehen auf`
+        },
+        stemNote: `可分動詞！現在時將可分字首 auf- 移至句尾形成「動詞句框（Satzklammer）」。`,
+        praeteritum: `stand auf (ich/er stand auf)`,
+        perfekt: `ist aufgestanden（狀態改變，助動詞用 sein）`,
+        exampleDe: `Mehmet steht um kurz vor sieben auf und frühstückt zehn Minuten.`,
+        exampleZh: `穆罕默德將近七點起床，然後吃十分鐘早餐。`,
+        context: `Kap. 4 · 8c 早晨作息`
+      },
+      {
+        id: `k4_anfangen`,
+        chapter: 4,
+        pos: `verb`,
+        word: `anfangen`,
+        zh: `開始`,
+        separable: {
+          prefix: `an-`,
+          root: `fangen`,
+          bracketPresent: `Der Kurs fängt um halb neun an.`,
+          bracketPerfect: `Die Arbeit hat um acht angefangen.`
+        },
+        praesens: {
+          ich: `fange an`,
+          du: `fängst an`,
+          er: `fängt an`,
+          wir: `fangen an`,
+          ihr: `fangt an`,
+          sie: `fangen an`
+        },
+        stemNote: `兼具「可分字首 an-」與「強變化母音變音 a → ä」（du fängst an / er fängt an）。`,
+        praeteritum: `fing an (es fing an)`,
+        perfekt: `hat angefangen`,
+        exampleDe: `Wann fängt die Arbeit an? – Um neun Uhr fängt sie an.`,
+        exampleZh: `工作幾點開始？——九點整開始。`,
+        context: `Kap. 4 · 3b 工作時間`
+      },
+      {
+        id: `k4_einkaufen`,
+        chapter: 4,
+        pos: `verb`,
+        word: `einkaufen`,
+        zh: `採買、購物`,
+        separable: {
+          prefix: `ein-`,
+          root: `kaufen`,
+          bracketPresent: `Nach der Arbeit kaufe ich ein.`,
+          bracketPerfect: `Die Eltern haben eingekauft.`
+        },
+        praesens: {
+          ich: `kaufe ein`,
+          du: `kaufst ein`,
+          er: `kauft ein`,
+          wir: `kaufen ein`,
+          ihr: `kauft ein`,
+          sie: `kaufen ein`
+        },
+        stemNote: `可分動詞；在主句中 ein 置於句尾，完成式則將 -ge- 夾在字首與詞根之間（ein·ge·kauft）。`,
+        praeteritum: `kaufte ein (er kaufte ein)`,
+        perfekt: `hat eingekauft`,
+        exampleDe: `Nach der Arbeit kaufe ich immer im Supermarkt ein.`,
+        exampleZh: `下班後我總是在超市買東西。`,
+        context: `Kap. 4 · 4b 下班日常`
+      },
+      {
+        id: `k4_fernsehen`,
+        chapter: 4,
+        pos: `verb`,
+        word: `fernsehen`,
+        zh: `看電視`,
+        separable: {
+          prefix: `fern-`,
+          root: `sehen`,
+          bracketPresent: `Ich sehe abends gern fern.`,
+          bracketPerfect: `Wir haben lange ferngesehen.`
+        },
+        praesens: {
+          ich: `sehe fern`,
+          du: `siehst fern`,
+          er: `sieht fern`,
+          wir: `sehen fern`,
+          ihr: `seht fern`,
+          sie: `sehen fern`
+        },
+        stemNote: `可分動詞 ＋ 強變化（e → ie）：du siehst fern / er sieht fern。`,
+        praeteritum: `sah fern (ich/er sah fern)`,
+        perfekt: `hat ferngesehen`,
+        exampleDe: `Ich esse um Viertel vor acht zu Abend und dann sehe ich fern.`,
+        exampleZh: `我七點四十五分吃晚餐，然後看電視。`,
+        context: `Kap. 4 · 3b 晚間活動`
+      },
+      {
+        id: `k4_fruehstuecken`,
+        chapter: 4,
+        pos: `verb`,
+        word: `frühstücken`,
+        zh: `吃早餐`,
+        separable: null,
+        praesens: {
+          ich: `frühstücke`,
+          du: `frühstückst`,
+          er: `frühstückt`,
+          wir: `frühstücken`,
+          ihr: `frühstückt`,
+          sie: `frühstücken`
+        },
+        stemNote: `注意：雖然看似複合字，但 frühstücken 是「不可分」的規則動詞！完成式直接在最前面加 ge-。`,
+        praeteritum: `frühstückte (ich/er frühstückte)`,
+        perfekt: `hat gefrühstückt`,
+        exampleDe: `Ich frühstücke von sieben bis halb acht und lese die Zeitung.`,
+        exampleZh: `我從七點吃到七點半，並且看報紙。`,
+        context: `Kap. 4 · 3b 早餐習慣`
+      },
+      {
+        id: `k4_lesen`,
+        chapter: 4,
+        pos: `verb`,
+        word: `lesen`,
+        zh: `閱讀`,
+        separable: null,
+        praesens: {
+          ich: `lese`,
+          du: `liest`,
+          er: `liest`,
+          wir: `lesen`,
+          ihr: `lest`,
+          sie: `lesen`
+        },
+        stemNote: `強變化（e → ie）；字幹以 -s 結尾，因此 du 與 er/es/sie 皆為 liest。`,
+        praeteritum: `las (ich/er las)`,
+        perfekt: `hat gelesen`,
+        exampleDe: `Herr Lau liest am Morgen die Zeitung.`,
+        exampleZh: `勞先生早上看報紙。`,
+        context: `Kap. 4 · 6.1 語序練習`
+      },
+      {
+        id: `k4_essen`,
+        chapter: 4,
+        pos: `verb`,
+        word: `essen`,
+        zh: `吃`,
+        separable: null,
+        praesens: {
+          ich: `esse`,
+          du: `isst`,
+          er: `isst`,
+          wir: `essen`,
+          ihr: `esst`,
+          sie: `essen`
+        },
+        stemNote: `強變化（e → i）；du 與 er/es/sie 拼寫均為 isst。搭配用餐片語：zu Mittag essen（吃午餐）、zu Abend essen（吃晚餐）。`,
+        praeteritum: `aß (ich/er aß)`,
+        perfekt: `hat gegessen（注意中間多一個 g）`,
+        exampleDe: `Sie isst Brötchen zum Frühstück und trinkt Kaffee.`,
+        exampleZh: `她早餐吃小圓麵包並喝咖啡。`,
+        context: `Kap. 4 · 5 早餐描述`
+      },
+      {
+        id: `k4_zuerst`,
+        chapter: 4,
+        pos: `adv`,
+        word: `zuerst`,
+        zh: `首先、起初`,
+        grammarTag: `時間序列副詞`,
+        note: `用於敘述一連串動作的開頭（zuerst ... dann ...）。若放在句首，變位動詞須緊接在後（主詞倒裝）。`,
+        exampleDe: `Zuerst fahren wir ins Hostel, dann machen wir eine Stadtrundfahrt.`,
+        exampleZh: `首先我們先去青年旅館，然後再去市區觀光。`,
+        context: `Kap. 4 / Kap. 7 順序表達`
+      },
+      {
+        id: `k4_dann`,
+        chapter: 4,
+        pos: `adv`,
+        word: `dann`,
+        zh: `然後、接著`,
+        grammarTag: `時間序列副詞`,
+        note: `置於句首時，動詞必須維持在第二順位（Position 2）：Dann duscht er.（主詞排第三順位）。`,
+        exampleDe: `Herr Schild steht auf. Dann duscht er, kocht Kaffee und geht zur Arbeit.`,
+        exampleZh: `席爾德先生起床。然後他淋浴、煮咖啡並去上班。`,
+        context: `Kap. 4 · 4.3 作息連貫敘述`
+      },
+      {
+        id: `k4_mittags`,
+        chapter: 4,
+        pos: `adv`,
+        word: `mittags`,
+        zh: `在中午（每天／經常性地）`,
+        grammarTag: `習慣性時間副詞`,
+        note: `時間名詞字尾加上 -s（morgens, mittags, abends）且小寫，表示「每逢該時段的習慣動作」。`,
+        exampleDe: `Er geht mittags immer in ein Restaurant.`,
+        exampleZh: `他中午總是去餐廳吃飯。`,
+        context: `Kap. 4 · 6.1 習作`
+      },
+
+      // ==================== KAPITEL 5 ====================
+      {
+        id: `k5_brot`,
+        chapter: 5,
+        pos: `noun`,
+        word: `Brot`,
+        article: `das`,
+        gender: `n`,
+        singular: `das Brot`,
+        plural: `die Brote (-e)`,
+        zh: `麵包（整條大麵包）`,
+        note: `德國麵包種類繁多；指「整條麵包」為 das Brot, die Brote，若指小顆圓麵包則為 das Brötchen, die Brötchen。`,
+        exampleDe: `Frau Schmidt kauft beim Bäcker zwei Brote und sechs Brötchen.`,
+        exampleZh: `施密特太太在麵包店買了兩條大麵包和六個小圓麵包。`,
+        context: `Kap. 5 · 2b / 3 採買食物`
+      },
+      {
+        id: `k5_apfel`,
+        chapter: 5,
+        pos: `noun`,
+        word: `Apfel`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Apfel`,
+        plural: `die Äpfel ("-)`,
+        zh: `蘋果`,
+        note: `以 -el 結尾的陽性名詞，複數不加字尾，但母音變音 a → ä（die Äpfel）。`,
+        exampleDe: `Für den Auflauf brauchen wir eine Zwiebel und einen Apfel.`,
+        exampleZh: `這道烤菜我們需要一顆洋蔥和一顆蘋果。`,
+        context: `Kap. 5 · 7.4 食譜材料（Akkusativ）`
+      },
+      {
+        id: `k5_banane`,
+        chapter: 5,
+        pos: `noun`,
+        word: `Banane`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Banane`,
+        plural: `die Bananen (-n)`,
+        zh: `香蕉`,
+        note: `陰性名詞複數加 -n；水果中大多數為陰性（die Banane, die Orange, die Mango），但 der Apfel 陽性除外。`,
+        exampleDe: `Ich nehme ein Kilo Bananen und vier Äpfel, bitte.`,
+        exampleZh: `請給我一公斤香蕉和四顆蘋果。`,
+        context: `Kap. 5 · 3 水果攤採買`
+      },
+      {
+        id: `k5_kaese`,
+        chapter: 5,
+        pos: `noun`,
+        word: `Käse`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Käse`,
+        plural: `die Käse (常用 Sg.)`,
+        zh: `起司、乳酪`,
+        note: `少數以 -e 結尾卻是「陽性（der）」的常見例外字，需特別記住！`,
+        exampleDe: `Sie kauft auf dem Markt Tomaten, Butter, Eier und ein Pfund Käse.`,
+        exampleZh: `她在市場買了番茄、奶油、雞蛋和一磅（500克）起司。`,
+        context: `Kap. 5 · 3 / 8a 市場購物`
+      },
+      {
+        id: `k5_kartoffel`,
+        chapter: 5,
+        pos: `noun`,
+        word: `Kartoffel`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Kartoffel`,
+        plural: `die Kartoffeln (-n)`,
+        zh: `馬鈴薯`,
+        note: `德國餐桌主食之一，陰性名詞，複數字尾加 -n；點菜常聽見 Kartoffelsalat（馬鈴薯沙拉）。`,
+        exampleDe: `Wir haben noch zwei Paprika und drei Kartoffeln.`,
+        exampleZh: `我們還有兩顆甜椒和三顆馬鈴薯。`,
+        context: `Kap. 5 · 11a 煮蔬菜湯`
+      },
+      {
+        id: `k5_tomate`,
+        chapter: 5,
+        pos: `noun`,
+        word: `Tomate`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Tomate`,
+        plural: `die Tomaten (-n)`,
+        zh: `番茄`,
+        note: `陰性名詞複數加 -n；常與量詞搭配：vier Dosen Tomaten（四罐番茄罐頭）。`,
+        exampleDe: `Für den Belag brauche ich eine Dose Tomaten und sechs Scheiben Salami.`,
+        exampleZh: `披薩配料我需要一罐番茄和六片薩拉米香腸。`,
+        context: `Kap. 5 · 11a 製作披薩`
+      },
+      {
+        id: `k5_ei`,
+        chapter: 5,
+        pos: `noun`,
+        word: `Ei`,
+        article: `das`,
+        gender: `n`,
+        singular: `das Ei`,
+        plural: `die Eier (-er)`,
+        zh: `雞蛋`,
+        note: `中性單音節名詞，複數字尾加 -er（die Eier）；採買常說 zehn Eier（十顆蛋）。`,
+        exampleDe: `Für die Pizza brauche ich Mehl, ein Ei, Wasser und Öl.`,
+        exampleZh: `做披薩我需要麵粉、一顆蛋、水和油。`,
+        context: `Kap. 5 · 7.4 烘焙材料`
+      },
+      {
+        id: `k5_packung`,
+        chapter: 5,
+        pos: `noun`,
+        word: `Packung`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Packung`,
+        plural: `die Packungen (-en)`,
+        zh: `一包、一盒（包裝量詞）`,
+        note: `字尾 -ung 必為陰性（die），複數加 -en；後接食物名詞直接並列（不加 of）：drei Packungen Butter。`,
+        exampleDe: `Ich nehme eine Packung Butter und zwei Packungen Nudeln.`,
+        exampleZh: `我拿一盒奶油和兩包義大利麵。`,
+        context: `Kap. 5 · 3 / 6a 量詞用法`
+      },
+      {
+        id: `k5_glas`,
+        chapter: 5,
+        pos: `noun`,
+        word: `Glas`,
+        article: `das`,
+        gender: `n`,
+        singular: `das Glas`,
+        plural: `die Gläser ("-er)`,
+        zh: `玻璃杯、玻璃罐`,
+        note: `單音節中性名詞，複數變音 a → ä 加 -er（die Gläser）；既可指喝水杯子，也作果醬等罐裝量詞。`,
+        exampleDe: `Ich nehme zwei Gläser Marmelade und acht Gläser Wasser.`,
+        exampleZh: `我要拿兩罐果醬和八杯水。`,
+        context: `Kap. 5 · 6a 量詞與複數`
+      },
+      {
+        id: `k5_moegen`,
+        chapter: 5,
+        pos: `verb`,
+        word: `mögen`,
+        zh: `喜歡、喜愛`,
+        separable: null,
+        praesens: {
+          ich: `mag`,
+          du: `magst`,
+          er: `mag`,
+          wir: `mögen`,
+          ihr: `mögt`,
+          sie: `mögen`
+        },
+        stemNote: `屬情態類不規則變位：單數一、二、三人稱字幹母音變成 a，且 ich 與 er 無詞尾（mag）。後接受格（Akkusativ）。`,
+        praeteritum: `mochte (ich/er mochte)`,
+        perfekt: `hat gemocht`,
+        exampleDe: `Magst du Reis und Bohnen? – Ja, aber Schnitzel mag ich nicht.`,
+        exampleZh: `你喜歡米飯和豆子嗎？——喜歡，但我不喜歡炸肉排。`,
+        context: `Kap. 5 · 5a 飲食喜好`
+      },
+      {
+        id: `k5_brauchen`,
+        chapter: 5,
+        pos: `verb`,
+        word: `brauchen`,
+        zh: `需要`,
+        separable: null,
+        praesens: {
+          ich: `brauche`,
+          du: `brauchst`,
+          er: `braucht`,
+          wir: `brauchen`,
+          ihr: `braucht`,
+          sie: `brauchen`
+        },
+        stemNote: `規則弱變化及物動詞，後接直接受詞（Akkusativ）；否定名詞常用 kein/keinen/keine。`,
+        praeteritum: `brauchte (ich/er brauchte)`,
+        perfekt: `hat gebraucht`,
+        exampleDe: `Wir brauchen noch einen Brokkoli, aber wir haben keinen.`,
+        exampleZh: `我們還需要一顆花椰菜，但我們沒有了。`,
+        context: `Kap. 5 · 11a 盤點食材`
+      },
+      {
+        id: `k5_kochen`,
+        chapter: 5,
+        pos: `verb`,
+        word: `kochen`,
+        zh: `烹煮、做飯`,
+        separable: null,
+        praesens: {
+          ich: `koche`,
+          du: `kochst`,
+          er: `kocht`,
+          wir: `kochen`,
+          ihr: `kocht`,
+          sie: `kochen`
+        },
+        stemNote: `規則弱變化動詞；可用於煮湯（Suppe kochen）、煮咖啡（Kaffee kochen）或水滾了（Das Wasser kocht）。`,
+        praeteritum: `kochte (ich/er kochte)`,
+        perfekt: `hat gekocht`,
+        exampleDe: `Ich koche dann die Gemüsesuppe. Haben wir alles?`,
+        exampleZh: `那我來煮蔬菜湯。我們食材都有嗎？`,
+        context: `Kap. 5 · 11a 一起下廚`
+      },
+      {
+        id: `k5_schneiden`,
+        chapter: 5,
+        pos: `verb`,
+        word: `schneiden`,
+        zh: `切、剪裁`,
+        separable: null,
+        praesens: {
+          ich: `schneide`,
+          du: `schneidest`,
+          er: `schneidet`,
+          wir: `schneiden`,
+          ihr: `schneidet`,
+          sie: `schneiden`
+        },
+        stemNote: `字幹以 -d 結尾，du/er/ihr 需加過渡音 -e-；過去式與過去分詞為強變化（ei → i）。`,
+        praeteritum: `schnitt (ich/er schnitt)`,
+        perfekt: `hat geschnitten（雙寫 t）`,
+        exampleDe: `Das reicht ja! Ich schneide das Gemüse für den Salat.`,
+        exampleZh: `這樣就夠了！我來切做沙拉的蔬菜。`,
+        context: `Kap. 5 · 11a 備料分工`
+      },
+      {
+        id: `k5_noch`,
+        chapter: 5,
+        pos: `adv`,
+        word: `noch`,
+        zh: `還有、仍然、再`,
+        grammarTag: `時間與數量副詞`,
+        note: `在購物與下廚對話中極常用：Wir haben noch ...（我們還有⋯⋯）、Sonst noch etwas?（還要別的嗎？）。`,
+        exampleDe: `Wir haben noch eine Tomate, eine Zwiebel und zwei Paprika.`,
+        exampleZh: `我們還有一顆番茄、一顆洋蔥和兩顆甜椒。`,
+        context: `Kap. 5 · 11a 食材清點`
+      },
+      {
+        id: `k5_gern`,
+        chapter: 5,
+        pos: `adv`,
+        word: `gern`,
+        zh: `喜歡地、樂意地`,
+        grammarTag: `情態副詞`,
+        note: `德語要表達「喜歡做某事」，最道地的方式不是用形容詞，而是在動詞後加上副詞 gern（或 gerne）！`,
+        exampleDe: `Magda isst gern Pizza und trinkt gern Apfelsaft.`,
+        exampleZh: `瑪格達喜歡吃披薩，也喜歡喝蘋果汁。`,
+        context: `Kap. 5 / Grammar Unit 3`
+      },
+
+      // ==================== KAPITEL 6 ====================
+      {
+        id: `k6_eltern`,
+        chapter: 6,
+        pos: `noun`,
+        word: `Eltern`,
+        article: `die`,
+        gender: `f`,
+        singular: `(無單數)`,
+        plural: `die Eltern (Pl.)`,
+        zh: `父母親`,
+        note: `集合複數名詞（Pluraletantum），永遠只用複數型態與複數動詞！對應冠詞為 die / meine / Ihre。`,
+        exampleDe: `Mein Vater und meine Mutter sind meine Eltern. Sie leben in Frankfurt.`,
+        exampleZh: `我的父親和母親是我的父母。他們住在法蘭克福。`,
+        context: `Kap. 6 · 2c / 3b 家庭稱謂`
+      },
+      {
+        id: `k6_geschwister`,
+        chapter: 6,
+        pos: `noun`,
+        word: `Geschwister`,
+        article: `die`,
+        gender: `f`,
+        singular: `(無單數)`,
+        plural: `die Geschwister (Pl.)`,
+        zh: `兄弟姊妹（統稱）`,
+        note: `僅有複數型態（Pl.），總稱所有手足；若指單一性別手足則用 der Bruder（兄弟）或 die Schwester（姊妹）。`,
+        exampleDe: `Mein Bruder und meine Schwester sind meine Geschwister.`,
+        exampleZh: `我的兄弟和姊妹是我的手足。`,
+        context: `Kap. 6 · 2c 親屬關係`
+      },
+      {
+        id: `k6_grossvater`,
+        chapter: 6,
+        pos: `noun`,
+        word: `Großvater`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Großvater`,
+        plural: `die Großväter ("-)`,
+        zh: `祖父、外公`,
+        note: `複數依 der Vater 變音為 die Großväter；口語常稱呼為 der Opa（爺爺／外公）。`,
+        exampleDe: `Igor ist Kanadier. Sein Großvater kommt aus Russland.`,
+        exampleZh: `伊戈爾是加拿大人。他的祖父來自俄羅斯。`,
+        context: `Kap. 6 · 3b 物主代詞練習`
+      },
+      {
+        id: `k6_grossmutter`,
+        chapter: 6,
+        pos: `noun`,
+        word: `Großmutter`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Großmutter`,
+        plural: `die Großmütter ("-)`,
+        zh: `祖母、外婆`,
+        note: `複數依 die Mutter 變音為 die Großmütter；口語暱稱為 die Oma（奶奶／外婆）。`,
+        exampleDe: `Mein Großvater und meine Großmutter sind meine Großeltern.`,
+        exampleZh: `我的祖父和祖母是我的祖父母。`,
+        context: `Kap. 6 · 2c 家族稱謂`
+      },
+      {
+        id: `k6_geburtstagskind`,
+        chapter: 6,
+        pos: `noun`,
+        word: `Geburtstagskind`,
+        article: `das`,
+        gender: `n`,
+        singular: `das Geburtstagskind`,
+        plural: `die Geburtstagskinder (-er)`,
+        zh: `壽星`,
+        note: `複合名詞（der Geburtstag + 連接音 s + das Kind），性別依最後的 das Kind 為中性。`,
+        exampleDe: `Heute feiert Oma ihren 80. Geburtstag. Sie ist das Geburtstagskind!`,
+        exampleZh: `今天奶奶慶祝 80 歲大壽。她是今天的壽星！`,
+        context: `Kap. 6 · 1a / 9c 生日詞彙組合`
+      },
+      {
+        id: `k6_geburtstagstorte`,
+        chapter: 6,
+        pos: `noun`,
+        word: `Geburtstagstorte`,
+        article: `die`,
+        gender: `f`,
+        singular: `die Geburtstagstorte`,
+        plural: `die Geburtstagstorten (-n)`,
+        zh: `生日蛋糕（大型節慶蛋糕）`,
+        note: `複合名詞（der Geburtstag + s + die Torte），性別依 die Torte 為陰性。`,
+        exampleDe: `Auf der Feier gibt es Kaffee und eine große Geburtstagstorte.`,
+        exampleZh: `派對上有咖啡和一個大生日蛋糕。`,
+        context: `Kap. 6 · 9c 生日複合詞`
+      },
+      {
+        id: `k6_kaesekuchen`,
+        chapter: 6,
+        pos: `noun`,
+        word: `Käsekuchen`,
+        article: `der`,
+        gender: `m`,
+        singular: `der Käsekuchen`,
+        plural: `die Käsekuchen (-)`,
+        zh: `起司蛋糕`,
+        note: `由 der Käse + der Kuchen 組成；以 -en 結尾的陽性名詞單複數同形。`,
+        exampleDe: `Wir hatten viele Salate und einen super Käsekuchen von Kati.`,
+        exampleZh: `我們吃了好多沙拉，還有卡蒂帶來的一個超讚起司蛋糕。`,
+        context: `Kap. 6 · 8b 派對回顧短信`
+      },
+      {
+        id: `k6_fest`,
+        chapter: 6,
+        pos: `noun`,
+        word: `Fest`,
+        article: `das`,
+        gender: `n`,
+        singular: `das Fest`,
+        plural: `die Feste (-e)`,
+        zh: `節慶、慶祝派對`,
+        note: `中性名詞；常與動詞 feiern（慶祝）或形容詞 schön/toll 搭配。`,
+        exampleDe: `Mein Fest war sehr schön, aber du warst leider nicht da.`,
+        exampleZh: `我的派對非常棒，可惜你當時不在。`,
+        context: `Kap. 6 · 8b 派對感想`
+      },
+      {
+        id: `k6_haben`,
+        chapter: 6,
+        pos: `verb`,
+        word: `haben`,
+        zh: `擁有、有`,
+        separable: null,
+        praesens: {
+          ich: `habe`,
+          du: `hast`,
+          er: `hat`,
+          wir: `haben`,
+          ihr: `habt`,
+          sie: `haben`
+        },
+        stemNote: `核心不規則動詞（du hast / er hat 省略字幹 b）；同時也是構成現在完成式（Perfekt）的主要助動詞。`,
+        praeteritum: `hatte (ich/er hatte, du hattest, wir hatten)`,
+        perfekt: `hat gehabt`,
+        exampleDe: `Ich hatte Geburtstag. Alle Freunde waren da und wir hatten viel Spaß.`,
+        exampleZh: `那天是我生日。所有朋友都來了，我們玩得很開心。`,
+        context: `Kap. 6 · 8b / 8c 過去式練習`
+      },
+      {
+        id: `k6_feiern`,
+        chapter: 6,
+        pos: `verb`,
+        word: `feiern`,
+        zh: `慶祝`,
+        separable: null,
+        praesens: {
+          ich: `feiere`,
+          du: `feierst`,
+          er: `feiert`,
+          wir: `feiern`,
+          ihr: `feiert`,
+          sie: `feiern`
+        },
+        stemNote: `詞尾為 -ern 的規則動詞，複數 wir / sie 直接加 -n（feiern），ich 可作 feiere 或 feier。`,
+        praeteritum: `feierte (ich/er feierte)`,
+        perfekt: `hat gefeiert`,
+        exampleDe: `Heute Abend gehen wir in die Kneipe und feiern unseren letzten Tag in Berlin.`,
+        exampleZh: `今晚我們去小酒館，慶祝我們在柏林的最後一天。`,
+        context: `Kap. 6 / Grammar Unit 8.3`
+      },
+      {
+        id: `k6_gratulieren`,
+        chapter: 6,
+        pos: `verb`,
+        word: `gratulieren`,
+        zh: `祝賀、恭喜`,
+        separable: null,
+        praesens: {
+          ich: `gratuliere`,
+          du: `gratulierst`,
+          er: `gratuliert`,
+          wir: `gratulieren`,
+          ihr: `gratuliert`,
+          sie: `gratulieren`
+        },
+        stemNote: `以 -ieren 結尾，完成式不加 ge-；注意搭配「與格受詞（Dativ）」＋ zum（祝賀某事）：Ich gratuliere dir zum Geburtstag!`,
+        praeteritum: `gratulierte (ich/er gratulierte)`,
+        perfekt: `hat gratuliert（無 ge-）`,
+        exampleDe: `Sigrid ruft an und gratuliert Ben zum Geburtstag.`,
+        exampleZh: `西格麗德打電話來祝班生日快樂。`,
+        context: `Kap. 6 · 7b 電話留言`
+      },
+      {
+        id: `k6_mitbringen`,
+        chapter: 6,
+        pos: `verb`,
+        word: `mitbringen`,
+        zh: `隨身帶來`,
+        separable: {
+          prefix: `mit-`,
+          root: `bringen`,
+          bracketPresent: `Kati bringt einen Kuchen mit.`,
+          bracketPerfect: `Tom hat Brötchen mitgebracht.`
+        },
+        praesens: {
+          ich: `bringe mit`,
+          du: `bringst mit`,
+          er: `bringt mit`,
+          wir: `bringen mit`,
+          ihr: `bringt mit`,
+          sie: `bringen mit`
+        },
+        stemNote: `可分動詞（字首 mit-）＋ 混合變化（bringen → brachte → gebracht）。`,
+        praeteritum: `brachte mit (ich/er brachte mit)`,
+        perfekt: `hat mitgebracht`,
+        exampleDe: `Wir machen ein Fest. Kati bringt einen Kuchen mit und der Mann bringt Blumen mit.`,
+        exampleZh: `我們辦派對。卡蒂帶一個蛋糕來，那位男士帶花來。`,
+        context: `Kap. 6 · 7b & Raststätte 2`
+      },
+      {
+        id: `k6_einladen`,
+        chapter: 6,
+        pos: `verb`,
+        word: `einladen`,
+        zh: `邀請`,
+        separable: {
+          prefix: `ein-`,
+          root: `laden`,
+          bracketPresent: `Ich lade meine Freunde ein.`,
+          bracketPerfect: `Ich habe Frau Feldmann eingeladen.`
+        },
+        praesens: {
+          ich: `lade ein`,
+          du: `lädst ein`,
+          er: `lädt ein`,
+          wir: `laden ein`,
+          ihr: `ladet ein`,
+          sie: `laden ein`
+        },
+        stemNote: `可分動詞（字首 ein-）＋ 強變化母音變音 a → ä（du lädst ein / er lädt ein）。`,
+        praeteritum: `lud ein (ich/er lud ein)`,
+        perfekt: `hat eingeladen`,
+        exampleDe: `Ich habe Frau Feldmann zum Fest eingeladen.`,
+        exampleZh: `我已經邀請費爾德曼太太來參加派對。`,
+        context: `Kap. 6 / Kap. 8 邀請賓客`
+      },
+      {
+        id: `k6_besuchen`,
+        chapter: 6,
+        pos: `verb`,
+        word: `besuchen`,
+        zh: `拜訪、探望、參加（課程）`,
+        separable: null,
+        praesens: {
+          ich: `besuche`,
+          du: `besuchst`,
+          er: `besucht`,
+          wir: `besuchen`,
+          ihr: `besucht`,
+          sie: `besuchen`
+        },
+        stemNote: `字首 be- 為「不可分字首」，重音在詞根 -such- 上，且完成式不加 ge-！`,
+        praeteritum: `besuchte (ich/er besuchte)`,
+        perfekt: `hat besucht（無 ge-）`,
+        exampleDe: `Mein Bruder und ich besuchen unseren Vater jeden Monat ein Mal.`,
+        exampleZh: `我哥哥和我每個月去看望我們父親一次。`,
+        context: `Kap. 6 · 3b 家庭探訪`
+      },
+      {
+        id: `k6_leider`,
+        chapter: 6,
+        pos: `adv`,
+        word: `leider`,
+        zh: `遺憾地、可惜`,
+        grammarTag: `句意評註副詞`,
+        note: `表達說話者的惋惜心情，可放在句中（動詞之後）或句首（動詞緊接在後）。`,
+        exampleDe: `Das Essen war toll, aber du warst leider nicht da. Schade!`,
+        exampleZh: `餐點超棒的，可惜你當時不在。真可惜！`,
+        context: `Kap. 6 · 8b 派對訊息`
+      },
+      {
+        id: `k6_zusammen`,
+        chapter: 6,
+        pos: `adv`,
+        word: `zusammen`,
+        zh: `一起、共同`,
+        grammarTag: `方式副詞`,
+        note: `常搭配動詞 sein / feiern / lernen / kochen 使用；結帳時也常用 Alles zusammen（總共一起算）。`,
+        exampleDe: `Wir waren bis drei Uhr morgens zusammen!`,
+        exampleZh: `我們一直聚在一起到凌晨三點！`,
+        context: `Kap. 6 · 8b 慶祝活動`
+      },
+      {
+        id: `k6_allein`,
+        chapter: 6,
+        pos: `adv`,
+        word: `allein`,
+        zh: `獨自地、單獨`,
+        grammarTag: `方式副詞`,
+        note: `在句中表達「獨自一人做某事」或「獨居（allein leben）」；口語有時亦寫作 alleine。`,
+        exampleDe: `Georg ist gut in der Schule. Er macht seine Hausaufgaben allein.`,
+        exampleZh: `格奧爾格在學校表現很好。他都自己寫作業。`,
+        context: `Kap. 6 · 3b 家庭生活`
+      }
+    ];
+
+    // App State
+    const appState = {
+      chapter: 1,
+      pos: `all`,
+      unmasteredOnly: false,
+      shuffled: false,
+      speechRate: 1.0,
+      currentIndex: 0,
+      isFlipped: false,
+      masteredIds: [],
+      shuffledIds: []
+    };
+
+    let deck = [];
+    let currentUtterance = null;
+    let selectedGermanVoice = null;
+
+    function getPosMeta(card) {
+      if (card.pos === `noun`) {
+        if (card.gender === `m`) {
+          return { cls: `gender-m`, label: `名詞 · 陽性 (der)`, articleCls: `gender-m` };
+        }
+        if (card.gender === `n`) {
+          return { cls: `gender-n`, label: `名詞 · 中性 (das)`, articleCls: `gender-n` };
+        }
+        if (card.plural && card.singular === `(無單數)`) {
+          return { cls: `gender-f`, label: `名詞 · 僅複數 (die Pl.)`, articleCls: `gender-f` };
+        }
+        return { cls: `gender-f`, label: `名詞 · 陰性 (die)`, articleCls: `gender-f` };
+      }
+      if (card.pos === `verb`) {
+        const sepText = card.separable ? ` · 可分動詞` : ``;
+        return { cls: `pos-verb`, label: `動詞 Verb${sepText}`, articleCls: `` };
+      }
+      return { cls: `pos-adv`, label: `副詞 Adverb`, articleCls: `` };
+    }
+
+    function getDisplayWord(card) {
+      if (card.pos === `noun`) {
+        if (card.singular === `(無單數)`) {
+          return `${card.article} ${card.word}`;
+        }
+        return `${card.article} ${card.word}`;
+      }
+      return card.word;
+    }
+
+    function getSpeakableWord(card) {
+      if (card.pos === `noun`) {
+        return `${card.article} ${card.word}`;
+      }
+      return card.word;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildDeck(preserveShuffleOrder) {
+      const filtered = CARDS.filter(function(c) {
+        const matchChap = appState.chapter === `all` || c.chapter === appState.chapter;
+        const matchPos = appState.pos === `all` || c.pos === appState.pos;
+        const matchMastery = !appState.unmasteredOnly || appState.masteredIds.indexOf(c.id) === -1;
+        return matchChap && matchPos && matchMastery;
+      });
+
+      if (appState.shuffled) {
+        if (preserveShuffleOrder && appState.shuffledIds.length > 0) {
+          const orderMap = {};
+          appState.shuffledIds.forEach(function(id, idx) { orderMap[id] = idx; });
+          filtered.sort(function(a, b) {
+            const ia = orderMap[a.id] !== undefined ? orderMap[a.id] : 9999;
+            const ib = orderMap[b.id] !== undefined ? orderMap[b.id] : 9999;
+            return ia - ib;
+          });
+          deck = filtered;
+        } else {
+          deck = shuffleArray(filtered);
+          appState.shuffledIds = deck.map(function(c) { return c.id; });
+        }
+      } else {
+        deck = filtered;
+        appState.shuffledIds = [];
+      }
+
+      if (appState.currentIndex >= deck.length) {
+        appState.currentIndex = Math.max(0, deck.length - 1);
+      }
+    }
+
+    function renderStats() {
+      const meta = CHAPTER_META[appState.chapter] || CHAPTER_META[1];
+      const scopeEl = document.getElementById(`current-scope-code`);
+      const countEl = document.getElementById(`stat-filtered-count`);
+      const themeEl = document.getElementById(`stat-chapter-theme`);
+      const masteredCountEl = document.getElementById(`stat-mastered-count`);
+      const masteredPctEl = document.getElementById(`stat-mastered-pct`);
+      const progressFillEl = document.getElementById(`progress-fill`);
+
+      if (scopeEl) scopeEl.textContent = meta.code;
+      if (countEl) countEl.textContent = `${deck.length} 張`;
+      if (themeEl) themeEl.textContent = meta.title;
+
+      const total = CARDS.length;
+      const mastered = appState.masteredIds.length;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      if (masteredCountEl) masteredCountEl.textContent = `${mastered} / ${total}`;
+      if (masteredPctEl) masteredPctEl.textContent = `${pct}%`;
+      if (progressFillEl) progressFillEl.style.width = `${pct}%`;
+    }
+
+    function renderControls() {
+      const tabEls = document.querySelectorAll(`.chapter-tab`);
+      tabEls.forEach(function(btn) {
+        const chapAttr = btn.getAttribute(`data-chapter`);
+        const isMatch = String(appState.chapter) === chapAttr;
+        btn.classList.toggle(`active`, isMatch);
+        btn.setAttribute(`aria-selected`, isMatch ? `true` : `false`);
+      });
+
+      const posEls = document.querySelectorAll(`[data-pos]`);
+      posEls.forEach(function(btn) {
+        const posAttr = btn.getAttribute(`data-pos`);
+        btn.classList.toggle(`active`, appState.pos === posAttr);
+      });
+
+      const unmasteredBtn = document.getElementById(`btn-unmastered-only`);
+      if (unmasteredBtn) {
+        unmasteredBtn.classList.toggle(`active`, appState.unmasteredOnly);
+      }
+
+      const shuffleBtn = document.getElementById(`btn-shuffle`);
+      const shuffleLabel = document.getElementById(`shuffle-label`);
+      if (shuffleBtn) shuffleBtn.classList.toggle(`shuffle-active`, appState.shuffled);
+      if (shuffleLabel) shuffleLabel.textContent = appState.shuffled ? `隨機抽考：開啟` : `隨機抽考：關閉`;
+
+      const rateLabel = document.getElementById(`rate-label`);
+      if (rateLabel) rateLabel.textContent = `語速：${appState.speechRate.toFixed(2).replace(/\.00$/, `.0`)}×`;
+    }
+
+    function renderGrammarBox(card) {
+      const box = document.getElementById(`back-grammar-box`);
+      if (!box) return;
+
+      if (card.pos === `noun`) {
+        const posMeta = getPosMeta(card);
+        box.innerHTML = `
+          <div class="section-kicker">
+            <span>GRAMMATIK · 名詞性別與單複數型態</span>
+            <span class="gender-badge ${posMeta.cls}">${posMeta.label}</span>
+          </div>
+          <div class="noun-forms-grid">
+            <div class="noun-form-cell">
+              <div class="noun-form-label">定冠詞與單數（Singular）</div>
+              <div class="noun-form-val">${card.singular}</div>
+            </div>
+            <div class="noun-form-cell">
+              <div class="noun-form-label">複數型態（Plural）</div>
+              <div class="noun-form-val">${card.plural}</div>
+            </div>
+          </div>
+          <p class="grammar-note">${card.note}</p>
+        `;
+        return;
+      }
+
+      if (card.pos === `verb`) {
+        const p = card.praesens;
+        let sepHtml = ``;
+        if (card.separable) {
+          sepHtml = `
+            <div class="separable-banner">
+              可分動詞（Trennbares Verb）：字首 <strong>${card.separable.prefix}</strong> ＋ 詞根 <strong>${card.separable.root}</strong><br>
+              現在時句框：${card.separable.bracketPresent} ／ 完成式：${card.separable.bracketPerfect}
+            </div>
+          `;
+        }
+        box.innerHTML = `
+          <div class="section-kicker">
+            <span>KONJUGATION · 動詞完整人稱變位表</span>
+            <span>現在時 ＋ 過去時</span>
+          </div>
+          ${sepHtml}
+          <div class="conj-grid">
+            <table class="conj-table" aria-label="現在時變位表">
+              <thead>
+                <tr>
+                  <th>人稱</th>
+                  <th>現在時 (Präsens)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="pronoun-col">ich</td><td class="verb-form-col">${p.ich}</td></tr>
+                <tr><td class="pronoun-col">du</td><td class="verb-form-col stem-change">${p.du}</td></tr>
+                <tr><td class="pronoun-col">er / es / sie</td><td class="verb-form-col stem-change">${p.er}</td></tr>
+                <tr><td class="pronoun-col">wir</td><td class="verb-form-col">${p.wir}</td></tr>
+                <tr><td class="pronoun-col">ihr</td><td class="verb-form-col">${p.ihr}</td></tr>
+                <tr><td class="pronoun-col">sie / Sie</td><td class="verb-form-col">${p.sie}</td></tr>
+              </tbody>
+            </table>
+            <div class="past-card">
+              <div class="past-item">
+                <div class="past-label">過去式 (Präteritum)</div>
+                <div class="past-value">${card.praeteritum}</div>
+              </div>
+              <div class="past-item">
+                <div class="past-label">現在完成式 (Perfekt)</div>
+                <div class="past-value">${card.perfekt}</div>
+              </div>
+              <div class="past-item">
+                <div class="past-label">變位重點說明</div>
+                <p class="grammar-note">${card.stemNote}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Adverb
+      box.innerHTML = `
+        <div class="section-kicker">
+          <span>GRAMMATIK · 副詞用法與語序解析</span>
+          <span class="gender-badge pos-adv">${card.grammarTag || `Adverb`}</span>
+        </div>
+        <p class="grammar-note">${card.note}</p>
+      `;
+    }
+
+    function renderCard() {
+      const emptyEl = document.getElementById(`empty-stage`);
+      const sceneEl = document.getElementById(`flashcard-scene`);
+      const innerEl = document.getElementById(`flashcard-inner`);
+      const counterEl = document.getElementById(`card-counter`);
+      const prevBtn = document.getElementById(`btn-prev`);
+      const nextBtn = document.getElementById(`btn-next`);
+      const flipBtn = document.getElementById(`btn-flip`);
+      const masterBtn = document.getElementById(`btn-toggle-mastered`);
+      const masterBtnLabel = document.getElementById(`mastered-btn-label`);
+
+      if (!deck || deck.length === 0) {
+        if (emptyEl) emptyEl.style.display = `grid`;
+        if (sceneEl) sceneEl.style.display = `none`;
+        if (counterEl) counterEl.textContent = `CARD 00 / 00`;
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = true;
+        if (flipBtn) flipBtn.disabled = true;
+        if (masterBtn) masterBtn.disabled = true;
+        return;
+      }
+
+      if (emptyEl) emptyEl.style.display = `none`;
+      if (sceneEl) sceneEl.style.display = `block`;
+      if (prevBtn) prevBtn.disabled = deck.length <= 1;
+      if (nextBtn) nextBtn.disabled = deck.length <= 1;
+      if (flipBtn) flipBtn.disabled = false;
+      if (masterBtn) masterBtn.disabled = false;
+
+      const card = deck[appState.currentIndex];
+      const posMeta = getPosMeta(card);
+      const isMastered = appState.masteredIds.indexOf(card.id) !== -1;
+
+      if (innerEl) {
+        innerEl.classList.toggle(`is-flipped`, appState.isFlipped);
+      }
+
+      const numStr = String(appState.currentIndex + 1).padStart(2, `0`);
+      const totalStr = String(deck.length).padStart(2, `0`);
+      if (counterEl) counterEl.textContent = `CARD ${numStr} / ${totalStr}`;
+
+      // Front face
+      const fChap = document.getElementById(`front-chap-tag`);
+      const fPos = document.getElementById(`front-pos-badge`);
+      const fMastered = document.getElementById(`front-mastered-pill`);
+      const fArticle = document.getElementById(`front-article`);
+      const fWord = document.getElementById(`front-word`);
+      const fSubnote = document.getElementById(`front-subnote`);
+
+      if (fChap) fChap.textContent = `KAPITEL ${card.chapter}`;
+      if (fPos) {
+        fPos.className = `gender-badge ${posMeta.cls}`;
+        fPos.textContent = posMeta.label;
+      }
+      if (fMastered) fMastered.classList.toggle(`visible`, isMastered);
+
+      if (card.pos === `noun` && fArticle) {
+        fArticle.style.display = `inline-block`;
+        fArticle.className = `front-article ${posMeta.articleCls}`;
+        fArticle.textContent = card.article;
+      } else if (fArticle) {
+        fArticle.style.display = `none`;
+      }
+
+      if (fWord) {
+        if (card.pos === `verb` && card.separable) {
+          fWord.textContent = `${card.separable.prefix}·${card.separable.root}`;
+        } else {
+          fWord.textContent = card.word;
+        }
+      }
+
+      if (fSubnote) {
+        if (card.pos === `noun`) {
+          fSubnote.textContent = card.plural;
+        } else if (card.pos === `verb`) {
+          fSubnote.textContent = card.separable
+            ? `可分動詞 · 完成式：${card.perfekt}`
+            : `原型不定詞 · 完成式：${card.perfekt}`;
+        } else {
+          fSubnote.textContent = card.grammarTag || `副詞`;
+        }
+      }
+
+      // Back face
+      const bChap = document.getElementById(`back-chap-tag`);
+      const bPos = document.getElementById(`back-pos-badge`);
+      const bMastered = document.getElementById(`back-mastered-pill`);
+      const bTitle = document.getElementById(`back-word-title`);
+      const bZh = document.getElementById(`back-zh`);
+      const bCtx = document.getElementById(`back-example-ctx`);
+      const bExDe = document.getElementById(`back-example-de`);
+      const bExZh = document.getElementById(`back-example-zh`);
+
+      if (bChap) bChap.textContent = `KAPITEL ${card.chapter}`;
+      if (bPos) {
+        bPos.className = `gender-badge ${posMeta.cls}`;
+        bPos.textContent = posMeta.label;
+      }
+      if (bMastered) bMastered.classList.toggle(`visible`, isMastered);
+      if (bTitle) bTitle.textContent = getDisplayWord(card);
+      if (bZh) bZh.textContent = card.zh;
+      if (bCtx) bCtx.textContent = `${card.context} · 情境例句`;
+      if (bExDe) bExDe.textContent = card.exampleDe;
+      if (bExZh) bExZh.textContent = card.exampleZh;
+
+      renderGrammarBox(card);
+
+      if (masterBtn) {
+        masterBtn.classList.toggle(`is-mastered`, isMastered);
+      }
+      if (masterBtnLabel) {
+        masterBtnLabel.textContent = isMastered ? `✓ 已熟記（點擊取消）` : `標記為已熟記`;
+      }
+    }
+
+    function renderIndexTable() {
+      const tbody = document.getElementById(`index-tbody`);
+      const metaEl = document.getElementById(`index-count-meta`);
+      if (!tbody) return;
+
+      if (metaEl) metaEl.textContent = `顯示 ${deck.length} 筆詞條`;
+
+      if (deck.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color: var(--on-surface-variant);">目前沒有符合篩選的詞條</td></tr>`;
+        return;
+      }
+
+      const rowsHtml = deck.map(function(card, idx) {
+        const posMeta = getPosMeta(card);
+        const isCurrent = idx === appState.currentIndex;
+        const isMastered = appState.masteredIds.indexOf(card.id) !== -1;
+        const num = String(idx + 1).padStart(2, `0`);
+        const display = getDisplayWord(card);
+        return `
+          <tr class="${isCurrent ? `current-row` : ``}" onclick="jumpToCard(${idx})">
+            <td class="index-num">${num}</td>
+            <td class="index-de">${display}</td>
+            <td><span class="gender-badge ${posMeta.cls}">${posMeta.label}</span></td>
+            <td>${card.zh}</td>
+            <td>
+              <button type="button" class="audio-btn audio-btn-sm" onclick="speakIndexRow(event, ${idx})" aria-label="朗讀 ${display}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              </button>
+            </td>
+            <td>${isMastered ? `<span class="gender-badge gender-n">✓ 已熟記</span>` : `<span style="color:var(--on-surface-variant);font-size:0.8125rem;">待複習</span>`}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function renderAll() {
+      renderControls();
+      renderStats();
+      renderCard();
+      renderIndexTable();
+    }
+
+    // ==================== INTERACTION HANDLERS ====================
+    function selectChapter(chap) {
+      appState.chapter = chap;
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      buildDeck(false);
+      renderAll();
+      persistState();
+    }
+
+    function selectPos(pos) {
+      appState.pos = pos;
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      buildDeck(false);
+      renderAll();
+      persistState();
+    }
+
+    function toggleUnmasteredOnly() {
+      appState.unmasteredOnly = !appState.unmasteredOnly;
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      buildDeck(false);
+      renderAll();
+      persistState();
+    }
+
+    function toggleShuffle() {
+      appState.shuffled = !appState.shuffled;
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      buildDeck(false);
+      renderAll();
+      persistState();
+    }
+
+    function toggleSpeechRate() {
+      appState.speechRate = appState.speechRate === 1.0 ? 0.75 : 1.0;
+      renderControls();
+      persistState();
+    }
+
+    function resetFilters() {
+      appState.pos = `all`;
+      appState.unmasteredOnly = false;
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      buildDeck(false);
+      renderAll();
+      persistState();
+    }
+
+    function flipCard(evt) {
+      if (evt) evt.stopPropagation();
+      if (!deck || deck.length === 0) return;
+      appState.isFlipped = !appState.isFlipped;
+      const innerEl = document.getElementById(`flashcard-inner`);
+      if (innerEl) innerEl.classList.toggle(`is-flipped`, appState.isFlipped);
+    }
+
+    function prevCard() {
+      if (!deck || deck.length <= 1) return;
+      appState.currentIndex = (appState.currentIndex - 1 + deck.length) % deck.length;
+      appState.isFlipped = false;
+      renderCard();
+      renderIndexTable();
+      persistState();
+    }
+
+    function nextCard() {
+      if (!deck || deck.length <= 1) return;
+      appState.currentIndex = (appState.currentIndex + 1) % deck.length;
+      appState.isFlipped = false;
+      renderCard();
+      renderIndexTable();
+      persistState();
+    }
+
+    function jumpToCard(idx) {
+      if (idx < 0 || idx >= deck.length) return;
+      appState.currentIndex = idx;
+      appState.isFlipped = false;
+      renderCard();
+      renderIndexTable();
+      const stageEl = document.getElementById(`flashcard-scene`);
+      if (stageEl) stageEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      persistState();
+    }
+
+    function toggleMastered() {
+      if (!deck || deck.length === 0) return;
+      const card = deck[appState.currentIndex];
+      const idx = appState.masteredIds.indexOf(card.id);
+      if (idx === -1) {
+        appState.masteredIds.push(card.id);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      if (appState.unmasteredOnly && idx === -1) {
+        buildDeck(true);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重置`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重置熟記進度`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重置熟記進度`;
+      appState.masteredIds = [];
+      appState.unmasteredOnly = false;
+      buildDeck(true);
+      renderAll();
+      persistState();
+    }
+
+    // ==================== WEB SPEECH API (de-DE) ====================
+    function refreshGermanVoice() {
+      if (!(`speechSynthesis` in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+      selectedGermanVoice =
+        voices.find(function(v) { return v.lang === `de-DE`; }) ||
+        voices.find(function(v) { return v.lang.toLowerCase().startsWith(`de`); }) ||
+        null;
+      const labelEl = document.getElementById(`voice-engine-label`);
+      if (labelEl) {
+        labelEl.textContent = selectedGermanVoice
+          ? `VOICE: ${selectedGermanVoice.name.slice(0, 22).toUpperCase()} (${selectedGermanVoice.lang})`
+          : `DE-DE SPEECH SYNTHESIS`;
+      }
+    }
+
+    function showSpeechNotice(msg) {
+      const el = document.getElementById(`speech-status`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add(`visible`);
+    }
+
+    function clearSpeechNotice() {
+      const el = document.getElementById(`speech-status`);
+      if (!el) return;
+      el.classList.remove(`visible`);
+      el.textContent = ``;
+    }
+
+    function speakGerman(text, btnEl) {
+      if (!(`speechSynthesis` in window)) {
+        showSpeechNotice(`此瀏覽器目前不支援 Web Speech API 語音合成，請改用 Chrome、Edge 或 Safari 聆聽 de-DE 發音。`);
+        return;
+      }
+      clearSpeechNotice();
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {
+        // Ignore cancel errors in restricted viewers
+      }
+
+      document.querySelectorAll(`.audio-btn.speaking`).forEach(function(b) {
+        b.classList.remove(`speaking`);
+      });
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = `de-DE`;
+      utterance.rate = appState.speechRate;
+      if (selectedGermanVoice) {
+        utterance.voice = selectedGermanVoice;
+      }
+      currentUtterance = utterance;
+
+      if (btnEl) btnEl.classList.add(`speaking`);
+      utterance.onend = function() {
+        if (btnEl) btnEl.classList.remove(`speaking`);
+      };
+      utterance.onerror = function() {
+        if (btnEl) btnEl.classList.remove(`speaking`);
+        showSpeechNotice(`無法啟動德語語音合成（de-DE），請確認裝置音效權限或系統德語語音包是否已啟用。`);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakWordFromCard(evt) {
+      if (evt) evt.stopPropagation();
+      if (!deck || deck.length === 0) return;
+      const card = deck[appState.currentIndex];
+      speakGerman(getSpeakableWord(card), evt ? evt.currentTarget : null);
+    }
+
+    function speakExampleFromCard(evt) {
+      if (evt) evt.stopPropagation();
+      if (!deck || deck.length === 0) return;
+      const card = deck[appState.currentIndex];
+      speakGerman(card.exampleDe, evt ? evt.currentTarget : null);
+    }
+
+    function speakIndexRow(evt, idx) {
+      if (evt) evt.stopPropagation();
+      if (idx < 0 || idx >= deck.length) return;
+      speakGerman(getSpeakableWord(deck[idx]), evt ? evt.currentTarget : null);
+    }
+
+    // ==================== STATE PERSISTENCE ====================
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          chapter: appState.chapter,
+          pos: appState.pos,
+          unmasteredOnly: appState.unmasteredOnly,
+          shuffled: appState.shuffled,
+          speechRate: appState.speechRate,
+          currentIndex: appState.currentIndex,
+          masteredIds: appState.masteredIds
+        });
+      } catch (e) {
+        // Ignore persistence errors silently
+      }
+    }
+
+    async function initApp() {
+      if (`speechSynthesis` in window) {
+        refreshGermanVoice();
+        if (typeof window.speechSynthesis.onvoiceschanged !== `undefined`) {
+          window.speechSynthesis.onvoiceschanged = refreshGermanVoice;
+        }
+      } else {
+        const labelEl = document.getElementById(`voice-engine-label`);
+        if (labelEl) labelEl.textContent = `SPEECH API UNAVAILABLE`;
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.chapter !== undefined) appState.chapter = saved.chapter;
+            if (saved.pos) appState.pos = saved.pos;
+            if (typeof saved.unmasteredOnly === `boolean`) appState.unmasteredOnly = saved.unmasteredOnly;
+            if (typeof saved.shuffled === `boolean`) appState.shuffled = saved.shuffled;
+            if (typeof saved.speechRate === `number`) appState.speechRate = saved.speechRate;
+            if (typeof saved.currentIndex === `number`) appState.currentIndex = saved.currentIndex;
+            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+          }
+        } catch (e) {
+          // Use defaults
+        }
+      }
+
+      // Keyboard navigation
+      document.addEventListener(`keydown`, function(e) {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : ``;
+        if (tag === `input` || tag === `textarea` || tag === `select`) return;
+        if (e.code === `Space`) {
+          if (tag === `button`) return;
+          e.preventDefault();
+          flipCard();
+        } else if (e.code === `ArrowRight`) {
+          e.preventDefault();
+          nextCard();
+        } else if (e.code === `ArrowLeft`) {
+          e.preventDefault();
+          prevCard();
+        } else if (e.key === `s` || e.key === `S`) {
+          speakWordFromCard();
+        } else if (e.key === `e` || e.key === `E`) {
+          speakExampleFromCard();
+        }
+      });
+
+      const innerEl = document.getElementById(`flashcard-inner`);
+      if (innerEl) {
+        innerEl.addEventListener(`keydown`, function(e) {
+          if (e.code === `Enter`) {
+            e.preventDefault();
+            flipCard();
+          }
+        });
+      }
+
+      buildDeck(false);
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
